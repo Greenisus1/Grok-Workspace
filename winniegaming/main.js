@@ -7,8 +7,6 @@ const filterLive = document.querySelector(".filter-live");
 const dialog = document.querySelector(".sheet");
 const sheetBody = document.querySelector(".sheet-body");
 const sheetTitle = document.querySelector("#sheet-title");
-const form = document.querySelector(".order");
-const success = document.querySelector(".order-done");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const filterNames = {
@@ -73,52 +71,8 @@ dialog.addEventListener("click", (event) => {
 sheetBody.addEventListener("click", (event) => {
   const start = event.target.closest("[data-start]");
   if (!start) return;
-  showForm();
-  document.querySelector("#intent").value = `Quote for ${start.dataset.buildName}.`;
-  document.querySelector("#desk").value = start.dataset.desk;
   dialog.close();
   document.querySelector("#brief").scrollIntoView({
     behavior: reduceMotion ? "auto" : "smooth",
   });
-  document.querySelector("#intent").focus({ preventScroll: true });
 });
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
-  }
-
-  const data = new FormData(form);
-  const name = String(data.get("name")).trim();
-  const intent = String(data.get("intent")).trim();
-  const payLabel = form.querySelector("#pay").selectedOptions[0].textContent;
-  const deskLabel = form.querySelector("#desk").selectedOptions[0].textContent;
-
-  success.querySelector("[data-out='name']").textContent = name;
-  success.querySelector("[data-out='intent']").textContent = intent;
-  success.querySelector("[data-out='pay']").textContent = payLabel;
-  success.querySelector("[data-out='desk']").textContent = deskLabel;
-
-  const note = [`Quote for ${name}`, intent, `Pay: ${payLabel}`, `Sits: ${deskLabel}`].join("\n");
-  const body = encodeURIComponent(note);
-  document.querySelector("#send-email").href =
-    `mailto:help@winniegaming.com?subject=${encodeURIComponent(`PC quote for ${name}`)}&body=${body}`;
-  document.querySelector("#send-imessage").href = `sms:help@winniegaming.com?body=${body}`;
-
-  form.hidden = true;
-  success.hidden = false;
-  success.focus();
-});
-
-document.querySelector(".order-reset").addEventListener("click", () => {
-  form.reset();
-  showForm();
-  document.querySelector("#name").focus();
-});
-
-function showForm() {
-  form.hidden = false;
-  success.hidden = true;
-}

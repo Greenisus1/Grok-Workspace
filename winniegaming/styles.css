@@ -669,10 +669,16 @@ h2 {
   font-size: 18px;
 }
 
-.brief-grid {
-  display: grid;
-  gap: 32px;
-  align-items: start;
+.dream h2 {
+  max-width: 16em;
+}
+
+.dream a {
+  color: var(--brass);
+}
+
+.dream a:hover {
+  color: var(--led);
 }
 
 .order-card {

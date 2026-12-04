@@ -773,106 +773,21 @@
       </section>
 
       <section class="band brief" id="brief">
-        <div class="wrap brief-grid">
-          <div>
-            <p class="kicker">Book the bench</p>
-            <h2>Tell me what the PC has to do.</h2>
-            <p class="lede">
-              Tell me what it has to do. I write a quote for you. You pay $30
-              total, or with old working PC parts, or with a laptop.
-            </p>
-            <div class="reach">
-              <p class="kicker">iMessage, email, or Slack</p>
-              <a class="reach-address" href="mailto:help@winniegaming.com">help@winniegaming.com</a>
-              <p class="reach-actions">
-                <a class="btn btn-led" href="sms:help@winniegaming.com">iMessage</a>
-                <a class="btn btn-ghost" href="mailto:help@winniegaming.com">Email</a>
-                <a
-                  class="btn btn-ghost"
-                  href="https://join.slack.com/t/winniegaming/shared_invite/zt-4j9ty8oc3-XITa1N3jTA5tm2P~62NuHg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Slack</a
-                >
-              </p>
-            </div>
-          </div>
-          <div class="order-card">
-            <div class="order-top">
-              <p>Work order</p>
-              <p>WG · bench</p>
-            </div>
-            <form class="order">
-              <label>
-                Name
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  maxlength="80"
-                  autocomplete="name"
-                />
-              </label>
-              <label>
-                What should it be good at?
-                <textarea
-                  id="intent"
-                  name="intent"
-                  required
-                  minlength="12"
-                  maxlength="400"
-                  placeholder="1440p, late nights, quiet enough for a call."
-                ></textarea>
-              </label>
-              <div class="order-row">
-                <label>
-                  You pay
-                  <select id="pay" name="pay" required>
-                    <option value="30" selected>$30 total</option>
-                    <option value="parts">Old working PC parts</option>
-                    <option value="laptop">A laptop</option>
-                  </select>
-                </label>
-                <label>
-                  Where it sits
-                  <select id="desk" name="desk" required>
-                    <option value="desk">On a desk</option>
-                    <option value="small">In a small room</option>
-                    <option value="living">By the television</option>
-                  </select>
-                </label>
-              </div>
-              <button class="btn btn-ink" type="submit">Save the brief</button>
-              <p class="form-note">
-                iMessage that, or email it. This page does not send it for you.
-              </p>
-            </form>
-            <div class="order-done" hidden tabindex="-1" role="status">
-              <p class="kicker">Saved on this page</p>
-              <h3>Brief for <span data-out="name"></span></h3>
-              <dl>
-                <div>
-                  <dt>Good at</dt>
-                  <dd data-out="intent"></dd>
-                </div>
-                <div>
-                  <dt>You pay</dt>
-                  <dd data-out="pay"></dd>
-                </div>
-                <div>
-                  <dt>Sits</dt>
-                  <dd data-out="desk"></dd>
-                </div>
-              </dl>
-              <p>iMessage that, or email it to help@winniegaming.com.</p>
-              <div class="reach-actions">
-                <a class="btn btn-ink" id="send-imessage" href="sms:help@winniegaming.com">iMessage</a>
-                <a class="btn btn-line" id="send-email" href="mailto:help@winniegaming.com">Email</a>
-              </div>
-              <button class="btn btn-line order-reset" type="button">Write another</button>
-            </div>
-          </div>
+        <div class="wrap dream">
+          <h2>Want your dream gaming PC?</h2>
+          <p class="lede">
+            Contact us on
+            <a
+              href="https://join.slack.com/t/winniegaming/shared_invite/zt-4j9ty8oc3-XITa1N3jTA5tm2P~62NuHg"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Slack</a
+            >
+            and/or
+            <a href="sms:help@winniegaming.com">iMessage</a>
+            and
+            <a href="mailto:help@winniegaming.com">email</a>.
+          </p>
         </div>
       </section>
     </main>
