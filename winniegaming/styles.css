@@ -922,6 +922,16 @@ textarea {
   margin: 0;
 }
 
+.fault-note {
+  margin: 18px 0 0;
+  color: var(--mist);
+  font-size: 15px;
+}
+
+.site-foot .fault-note {
+  padding-bottom: 8px;
+}
+
 .site-foot {
   padding: 28px 0 40px;
   border-top: 1px solid var(--line);
