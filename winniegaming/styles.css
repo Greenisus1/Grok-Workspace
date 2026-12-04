@@ -450,7 +450,7 @@ h2 {
 }
 
 .build-feature .build-name {
-  font-size: clamp(48px, 6vw, 76px);
+  font-size: clamp(36px, 4vw, 48px);
 }
 
 .build-point {
@@ -979,29 +979,6 @@ textarea {
 
   .build-grid {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .build-feature {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-    column-gap: 48px;
-    align-items: center;
-  }
-
-  .build-feature .spec {
-    grid-column: 2;
-    grid-row: 1 / span 5;
-  }
-
-  .build-feature .build-foot {
-    justify-content: flex-start;
-    gap: 28px;
-    margin-top: 8px;
-  }
-
-  .build-grid.is-filtered {
-    grid-template-columns: 1fr;
   }
 
   .brief-grid {
