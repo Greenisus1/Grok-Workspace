@@ -730,6 +730,40 @@ textarea {
   font-size: 15px;
 }
 
+.reach {
+  margin-top: 28px;
+}
+
+.reach-address {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.reach-address:hover {
+  color: var(--brass);
+}
+
+.reach-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn-line {
+  border-color: rgba(18, 20, 16, 0.28);
+  color: var(--ink);
+}
+
+.btn-line:hover {
+  border-color: var(--ink);
+}
+
 .order-done h3 {
   font-size: 36px;
   line-height: 1;
@@ -773,10 +807,19 @@ textarea {
 .foot .wordmark {
   display: block;
   margin-bottom: 8px;
+  color: var(--paper);
 }
 
-.foot p:last-child {
+.foot p {
   color: var(--mist);
+}
+
+.foot-reach {
+  margin-top: 10px;
+}
+
+.foot-reach a {
+  color: var(--paper);
 }
 
 .foot nav {

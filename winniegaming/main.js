@@ -101,6 +101,12 @@ form.addEventListener("submit", (event) => {
   success.querySelector("[data-out='pay']").textContent = payLabel;
   success.querySelector("[data-out='desk']").textContent = deskLabel;
 
+  const note = [`Quote for ${name}`, intent, `Pay: ${payLabel}`, `Sits: ${deskLabel}`].join("\n");
+  const body = encodeURIComponent(note);
+  document.querySelector("#send-email").href =
+    `mailto:help@winniegaming.com?subject=${encodeURIComponent(`PC quote for ${name}`)}&body=${body}`;
+  document.querySelector("#send-imessage").href = `sms:help@winniegaming.com?body=${body}`;
+
   form.hidden = true;
   success.hidden = false;
   success.focus();
