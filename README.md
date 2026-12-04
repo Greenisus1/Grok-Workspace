@@ -22,3 +22,7 @@ sudo bash app-store.sh install --data /mnt/usb
 After `openbot login`, add the Slack Orchestrator in the OpenBot app. Until that agent exists, @OpenBot answers that no agent can answer. The arm64 build has no remote desktop.
 
 The container image is `ghcr.io/nightly-labs/openbot:latest`. The engine tarball is Docker 27.5.1 for aarch64, checked against a pinned SHA-256 before it is unpacked.
+
+## WinnieGaming pc building
+We sell pcs so I designed a website with grok and chatgpt.
+We offer the best prices and wanted to leave the code public
