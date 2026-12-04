@@ -95,6 +95,7 @@ const parts = {
     { id: "matx", name: "mATX case", price: 35 },
     { id: "mesh", name: "Simple mesh case", price: 80 },
     { id: "north", name: "Fractal Design North", price: 140 },
+    { id: "northxl", name: "Fractal North XL", price: 140 },
   ],
 };
 
@@ -104,7 +105,7 @@ const presets = {
   scout: { cpu: "5600", gpu: "6600", ram: "16d4", ssd: "legend", psu: "500", board: "b550", cooler: "stock", case: "matx" },
   daily: { cpu: "7600", gpu: "7600", ram: "32", ssd: "1", psu: "650", board: "basic", cooler: "air", case: "mesh" },
   beast: { cpu: "7800", gpu: "9070", ram: "32", ssd: "2", psu: "850", board: "basic", cooler: "air", case: "mesh" },
-  works: { cpu: "9800", gpu: "5090", ram: "48", ssd: "4", psu: "1200", board: "strix", cooler: "arctic", case: "north" },
+  works: { cpu: "9800", gpu: "5090", ram: "48", ssd: "4", psu: "1200", board: "strix", cooler: "arctic", case: "northxl" },
 };
 
 const money = new Intl.NumberFormat("en-US", {
