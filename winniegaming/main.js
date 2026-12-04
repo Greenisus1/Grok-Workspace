@@ -48,44 +48,53 @@ sheetBody.addEventListener("click", (event) => {
 
 const parts = {
   cpu: [
+    { id: "5600", name: "Ryzen 5 5600", price: 85 },
     { id: "7600", name: "Ryzen 5 7600", price: 180 },
     { id: "7800", name: "Ryzen 7 7800X3D", price: 330 },
     { id: "9800", name: "Ryzen 7 9800X3D", price: 370 },
   ],
   gpu: [
+    { id: "6600", name: "RX 6600 8GB", price: 155 },
     { id: "7600", name: "Radeon RX 7600", price: 390 },
     { id: "9070", name: "Radeon RX 9070 XT", price: 850 },
     { id: "5090", name: "RTX 5090 32GB", price: 6500 },
   ],
   ram: [
+    { id: "16d4", name: "16GB DDR4-3200", price: 35 },
     { id: "32", name: "32GB DDR5-6000", price: 95 },
     { id: "48", name: "48GB DDR5-6000", price: 250 },
   ],
   ssd: [
+    { id: "500", name: "500GB NVMe", price: 30 },
     { id: "1", name: "1TB NVMe", price: 70 },
     { id: "2", name: "2TB NVMe", price: 150 },
     { id: "4", name: "4TB NVMe", price: 430 },
   ],
   psu: [
+    { id: "500", name: "500W", price: 40 },
     { id: "650", name: "650W Gold", price: 90 },
     { id: "850", name: "850W Gold", price: 130 },
     { id: "1200", name: "1200W ATX 3.1", price: 220 },
   ],
   board: [
+    { id: "b550", name: "B550 mATX", price: 70 },
     { id: "basic", name: "Basic AM5 board", price: 140 },
     { id: "strix", name: "ROG Strix X870E-E WiFi", price: 400 },
   ],
   cooler: [
+    { id: "stock", name: "Stock cooler", price: 0 },
     { id: "air", name: "Air cooler", price: 40 },
     { id: "arctic", name: "Arctic Liquid Freezer III Pro 360", price: 90 },
   ],
   case: [
+    { id: "matx", name: "mATX case", price: 35 },
     { id: "mesh", name: "Simple mesh case", price: 80 },
     { id: "north", name: "Fractal Design North", price: 140 },
   ],
 };
 
 const presets = {
+  starter: { cpu: "5600", gpu: "6600", ram: "16d4", ssd: "500", psu: "500", board: "b550", cooler: "stock", case: "matx" },
   daily: { cpu: "7600", gpu: "7600", ram: "32", ssd: "1", psu: "650", board: "basic", cooler: "air", case: "mesh" },
   beast: { cpu: "7800", gpu: "9070", ram: "32", ssd: "2", psu: "850", board: "basic", cooler: "air", case: "mesh" },
   works: { cpu: "9800", gpu: "5090", ram: "48", ssd: "4", psu: "1200", board: "strix", cooler: "arctic", case: "north" },
