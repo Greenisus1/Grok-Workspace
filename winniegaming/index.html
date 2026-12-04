@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WinnieGaming — PC building</title>
+    <meta
+      name="description"
+      content="PC building by WinnieGaming. Custom machines specced in writing, assembled by hand, and load-tested before they leave the bench."
+    />
+    <meta name="theme-color" content="#121410" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <header class="nav-bar" id="top">
+      <div class="wrap nav">
+        <a class="wordmark" href="#top">Winnie<span>Gaming</span></a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          Menu
+        </button>
+        <nav class="nav-links" id="nav-links" aria-label="Primary">
+          <a href="#builds">Builds</a>
+          <a href="#bench">Bench</a>
+          <a href="#parts">Parts</a>
+          <a href="#notes">Notes</a>
+        </nav>
+        <p class="bench-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          Bench open
+        </p>
+        <a class="btn btn-led nav-book" href="#brief">
+          <span class="book-long">Book the bench</span>
+          <span class="book-short">Book</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="kicker">PC building by WinnieGaming</p>
+            <h1>Built on the bench. <em>Tuned for your desk.</em></h1>
+            <p class="lede">
+              I spec, wire, and load-test custom machines for play, creative
+              work, and small rooms. You get the reason beside every part.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-led" href="#builds">See the builds</a>
+              <a class="btn btn-ghost" href="#bench">How a build goes</a>
+            </div>
+            <dl class="ruler">
+              <div>
+                <dt>Load test</dt>
+                <dd>48 hours</dd>
+              </div>
+              <div>
+                <dt>Idle noise</dt>
+                <dd>At the desk</dd>
+              </div>
+              <div>
+                <dt>Cables</dt>
+                <dd>Photographed</dd>
+              </div>
+              <div>
+                <dt>Tune window</dt>
+                <dd>30 days</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="hero-figure">
+            <svg
+              viewBox="0 0 680 600"
+              role="img"
+              aria-labelledby="tower-title"
+            >
+              <title id="tower-title">
+                Open mid-tower on the bench, side panel leaning beside it
+              </title>
+              <rect x="24" y="548" width="620" height="8" fill="#2a2e26" />
+              <ellipse cx="250" cy="556" rx="180" ry="10" fill="#0c0e0b" opacity="0.65" />
+
+              <g>
+                <rect
+                  x="36"
+                  y="48"
+                  width="390"
+                  height="500"
+                  rx="8"
+                  fill="#181b16"
+                  stroke="#efe8d8"
+                  stroke-width="1.6"
+                />
+                <circle cx="52" cy="64" r="3" fill="none" stroke="#efe8d8" />
+                <circle cx="410" cy="64" r="3" fill="none" stroke="#efe8d8" />
+                <circle cx="52" cy="532" r="3" fill="none" stroke="#efe8d8" />
+                <circle cx="410" cy="532" r="3" fill="none" stroke="#efe8d8" />
+
+                <g clip-path="url(#mesh-clip)">
+                  <rect x="50" y="66" width="40" height="464" fill="#10130f" />
+                  <rect x="50" y="66" width="40" height="464" fill="url(#mesh-lines)" />
+                </g>
+                <rect
+                  x="50"
+                  y="66"
+                  width="40"
+                  height="464"
+                  fill="none"
+                  stroke="#efe8d8"
+                  stroke-opacity="0.35"
+                />
+                <circle class="led-dot" cx="70" cy="96" r="4" fill="#d6ff4a" />
+
+                <rect
+                  x="112"
+                  y="78"
+                  width="250"
+                  height="250"
+                  fill="none"
+                  stroke="#c6a15a"
+                  stroke-opacity="0.35"
+                />
+                <path
+                  d="M150 150 H250 V210 H320"
+                  fill="none"
+                  stroke="#c6a15a"
+                  stroke-width="1.4"
+                  opacity="0.75"
+                />
+                <path
+                  d="M170 170 H230 V280"
+                  fill="none"
+                  stroke="#c6a15a"
+                  stroke-width="1"
+                  opacity="0.4"
+                />
+                <circle cx="140" cy="120" r="3" fill="#c6a15a" opacity="0.7" />
+                <circle cx="330" cy="120" r="3" fill="#c6a15a" opacity="0.7" />
+                <circle cx="140" cy="300" r="3" fill="#c6a15a" opacity="0.7" />
+                <circle cx="330" cy="300" r="3" fill="#c6a15a" opacity="0.7" />
+
+                <g transform="translate(148 108)">
+                  <rect
+                    width="118"
+                    height="146"
+                    rx="3"
+                    fill="#22261f"
+                    stroke="#efe8d8"
+                    stroke-opacity="0.55"
+                  />
+                  <circle
+                    cx="59"
+                    cy="74"
+                    r="38"
+                    fill="#181b16"
+                    stroke="#efe8d8"
+                    stroke-opacity="0.7"
+                  />
+                  <g stroke="#efe8d8" stroke-opacity="0.55" stroke-linecap="round">
+                    <path d="M59 74 L59 42" />
+                    <path d="M59 74 L87 90" />
+                    <path d="M59 74 L48 108" />
+                    <path d="M59 74 L31 90" />
+                    <path d="M59 74 L31 58" />
+                    <path d="M59 74 L79 46" />
+                    <path d="M59 74 L87 58" />
+                  </g>
+                  <circle cx="59" cy="74" r="7" fill="#c6a15a" />
+                </g>
+
+                <g fill="#2a2e26" stroke="#efe8d8" stroke-opacity="0.4">
+                  <rect x="286" y="118" width="16" height="132" />
+                  <rect x="308" y="118" width="16" height="132" />
+                  <rect x="330" y="118" width="16" height="132" />
+                </g>
+                <g fill="#c6a15a">
+                  <rect x="286" y="118" width="16" height="6" />
+                  <rect x="308" y="118" width="16" height="6" />
+                  <rect x="330" y="118" width="16" height="6" />
+                </g>
+
+                <g transform="translate(70 352)">
+                  <rect
+                    width="310"
+                    height="84"
+                    rx="5"
+                    fill="#10130f"
+                    stroke="#efe8d8"
+                    stroke-opacity="0.6"
+                  />
+                  <circle class="led-dot" cx="18" cy="18" r="4" fill="#d6ff4a" />
+                  <g fill="none" stroke="#efe8d8" stroke-opacity="0.65">
+                    <circle cx="78" cy="46" r="24" />
+                    <circle cx="78" cy="46" r="6" fill="#c6a15a" stroke="none" />
+                    <circle cx="156" cy="46" r="24" />
+                    <circle cx="156" cy="46" r="6" fill="#c6a15a" stroke="none" />
+                    <circle cx="234" cy="46" r="24" />
+                    <circle cx="234" cy="46" r="6" fill="#c6a15a" stroke="none" />
+                  </g>
+                </g>
+
+                <rect
+                  x="70"
+                  y="456"
+                  width="190"
+                  height="52"
+                  rx="3"
+                  fill="#121410"
+                  stroke="#efe8d8"
+                  stroke-opacity="0.28"
+                />
+                <path
+                  d="M150 456 C150 430, 130 424, 120 412"
+                  fill="none"
+                  stroke="#c6a15a"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M190 456 C210 430, 230 424, 248 412"
+                  fill="none"
+                  stroke="#3a3428"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+
+                <g fill="#efe8d8" opacity="0.55">
+                  <rect x="392" y="96" width="18" height="8" />
+                  <rect x="392" y="112" width="18" height="8" />
+                  <rect x="396" y="130" width="10" height="10" />
+                  <rect x="396" y="146" width="10" height="10" />
+                  <rect x="392" y="168" width="18" height="6" />
+                  <rect x="392" y="180" width="18" height="6" />
+                </g>
+              </g>
+
+              <g transform="translate(455 78) rotate(-7)">
+                <rect
+                  width="188"
+                  height="430"
+                  rx="6"
+                  fill="#efe8d8"
+                  fill-opacity="0.05"
+                  stroke="#efe8d8"
+                  stroke-opacity="0.55"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M28 18 L78 410"
+                  stroke="#efe8d8"
+                  stroke-opacity="0.22"
+                  fill="none"
+                />
+                <circle cx="16" cy="16" r="3.5" fill="none" stroke="#c6a15a" />
+                <circle cx="172" cy="16" r="3.5" fill="none" stroke="#c6a15a" />
+                <circle cx="16" cy="414" r="3.5" fill="none" stroke="#c6a15a" />
+                <circle cx="172" cy="414" r="3.5" fill="none" stroke="#c6a15a" />
+              </g>
+
+              <defs>
+                <clipPath id="mesh-clip">
+                  <rect x="50" y="66" width="40" height="464" />
+                </clipPath>
+                <pattern
+                  id="mesh-lines"
+                  width="4"
+                  height="7"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path d="M0 7 H4" stroke="#3c4338" stroke-width="1" />
+                </pattern>
+              </defs>
+            </svg>
+            <figcaption>Panel off, on the bench</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <p>
+            Ryzen 7 9800X3D · GeForce RTX 5070 · DDR5-6000 · dual-tower air ·
+            Seasonic · sleeved cables · 48-hour load · desk noise noted ·
+          </p>
+          <p>
+            Ryzen 7 9800X3D · GeForce RTX 5070 · DDR5-6000 · dual-tower air ·
+            Seasonic · sleeved cables · 48-hour load · desk noise noted ·
+          </p>
+        </div>
+      </div>
+
+      <section class="band" id="builds">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="kicker">On the bench</p>
+              <h2>Three machines this month.</h2>
+            </div>
+            <div class="filters" role="group" aria-label="Filter builds">
+              <button class="filter is-on" type="button" data-filter="all" aria-pressed="true">
+                All
+              </button>
+              <button class="filter" type="button" data-filter="play" aria-pressed="false">
+                Play
+              </button>
+              <button class="filter" type="button" data-filter="create" aria-pressed="false">
+                Create
+              </button>
+              <button class="filter" type="button" data-filter="compact" aria-pressed="false">
+                Compact
+              </button>
+            </div>
+          </div>
+          <p class="filter-live sr" aria-live="polite"></p>
+
+          <div class="build-grid">
+            <article class="build build-feature" data-kind="play">
+              <p class="role">Play · competitive 1440p</p>
+              <h3 class="build-name">Night Market</h3>
+              <p class="build-point">
+                For a 1440p queue that runs late. The 9800X3D keeps frame time
+                even, and the cooler is air so there is no pump to hear between
+                rounds.
+              </p>
+              <dl class="spec">
+                <div>
+                  <dt>CPU</dt>
+                  <dd>Ryzen 7 9800X3D</dd>
+                </div>
+                <div>
+                  <dt>GPU</dt>
+                  <dd>GeForce RTX 5070</dd>
+                </div>
+                <div>
+                  <dt>Memory</dt>
+                  <dd>32GB DDR5-6000</dd>
+                </div>
+                <div>
+                  <dt>Case</dt>
+                  <dd>Mesh mid-tower</dd>
+                </div>
+              </dl>
+              <div class="build-foot">
+                <p class="price"><small>From</small>$2,240</p>
+                <button class="btn btn-led build-open" type="button">Read the build</button>
+              </div>
+              <div class="build-more">
+                <p>
+                  Night Market is the machine I build when someone names a
+                  refresh rate and a room that has to stay quiet after midnight.
+                  Air cooling, a mesh front, and a GPU that holds 1440p without
+                  living at full fan.
+                </p>
+                <table>
+                  <caption class="sr">Night Market specifications</caption>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Processor</th>
+                      <td>AMD Ryzen 7 9800X3D</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Graphics</th>
+                      <td>NVIDIA GeForce RTX 5070</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Memory</th>
+                      <td>32GB DDR5-6000</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Storage</th>
+                      <td>2TB NVMe</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Cooling</th>
+                      <td>Dual-tower air</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Case</th>
+                      <td>Mesh mid-tower</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Power</th>
+                      <td>750W Gold</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <ul class="includes">
+                  <li>Assembly and cable dress</li>
+                  <li>48-hour load test</li>
+                  <li>Fan curve set for the desk</li>
+                  <li>30-day tune window</li>
+                </ul>
+                <button
+                  class="btn btn-ink"
+                  type="button"
+                  data-start
+                  data-build-name="Night Market"
+                  data-budget="1500"
+                  data-desk="desk"
+                >
+                  Start from this build
+                </button>
+              </div>
+            </article>
+
+            <article class="build" data-kind="create">
+              <p class="role">Create · edit and render</p>
+              <h3 class="build-name">Amber Desk</h3>
+              <p class="build-point">
+                For timelines that run long. 64GB because the project asked, and
+                a radiator only for those hours.
+              </p>
+              <dl class="spec">
+                <div>
+                  <dt>CPU</dt>
+                  <dd>Ryzen 9 9950X</dd>
+                </div>
+                <div>
+                  <dt>GPU</dt>
+                  <dd>GeForce RTX 5080</dd>
+                </div>
+                <div>
+                  <dt>Memory</dt>
+                  <dd>64GB DDR5-6400</dd>
+                </div>
+                <div>
+                  <dt>Storage</dt>
+                  <dd>4TB NVMe</dd>
+                </div>
+              </dl>
+              <div class="build-foot">
+                <p class="price"><small>From</small>$3,780</p>
+                <button class="btn btn-ghost build-open" type="button">Read the build</button>
+              </div>
+              <div class="build-more">
+                <p>
+                  Amber Desk is for edit bays and long exports. Memory is sized
+                  for the timeline, not for a badge. The liquid cooler is there
+                  because the case and the render hours ask for it.
+                </p>
+                <table>
+                  <caption class="sr">Amber Desk specifications</caption>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Processor</th>
+                      <td>AMD Ryzen 9 9950X</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Graphics</th>
+                      <td>NVIDIA GeForce RTX 5080</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Memory</th>
+                      <td>64GB DDR5-6400</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Storage</th>
+                      <td>4TB NVMe</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Cooling</th>
+                      <td>360mm liquid</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Case</th>
+                      <td>Quiet mid-tower</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Power</th>
+                      <td>1000W Gold</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <ul class="includes">
+                  <li>Assembly and cable dress</li>
+                  <li>48-hour load test</li>
+                  <li>Thermals logged through a long export</li>
+                  <li>30-day tune window</li>
+                </ul>
+                <button
+                  class="btn btn-ink"
+                  type="button"
+                  data-start
+                  data-build-name="Amber Desk"
+                  data-budget="2500"
+                  data-desk="desk"
+                >
+                  Start from this build
+                </button>
+              </div>
+            </article>
+
+            <article class="build" data-kind="compact">
+              <p class="role">Compact · shelf and screen</p>
+              <h3 class="build-name">Pocket Forge</h3>
+              <p class="build-point">
+                Eleven liters beside the television. A real GPU, and the shelf
+                door still closes.
+              </p>
+              <dl class="spec">
+                <div>
+                  <dt>CPU</dt>
+                  <dd>Ryzen 5 9600X</dd>
+                </div>
+                <div>
+                  <dt>GPU</dt>
+                  <dd>GeForce RTX 5060 Ti</dd>
+                </div>
+                <div>
+                  <dt>Memory</dt>
+                  <dd>32GB DDR5-6000</dd>
+                </div>
+                <div>
+                  <dt>Case</dt>
+                  <dd>11L sandwich</dd>
+                </div>
+              </dl>
+              <div class="build-foot">
+                <p class="price"><small>From</small>$1,620</p>
+                <button class="btn btn-ghost build-open" type="button">Read the build</button>
+              </div>
+              <div class="build-more">
+                <p>
+                  Pocket Forge is the small machine that is still a gaming PC.
+                  Short power run, sleeved where the glass would have been, and
+                  a layout that leaves the living room intact.
+                </p>
+                <table>
+                  <caption class="sr">Pocket Forge specifications</caption>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Processor</th>
+                      <td>AMD Ryzen 5 9600X</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Graphics</th>
+                      <td>NVIDIA GeForce RTX 5060 Ti</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Memory</th>
+                      <td>32GB DDR5-6000</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Storage</th>
+                      <td>2TB NVMe</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Cooling</th>
+                      <td>Low-profile air</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Case</th>
+                      <td>11L sandwich</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Power</th>
+                      <td>750W SFX Gold</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <ul class="includes">
+                  <li>Assembly and a short sleeved power run</li>
+                  <li>48-hour load test</li>
+                  <li>Fit check for a shelf</li>
+                  <li>30-day tune window</li>
+                </ul>
+                <button
+                  class="btn btn-ink"
+                  type="button"
+                  data-start
+                  data-build-name="Pocket Forge"
+                  data-budget="1500"
+                  data-desk="living"
+                >
+                  Start from this build
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band-paper" id="bench">
+        <div class="wrap">
+          <p class="kicker">The bench</p>
+          <h2>Four steps, then it is yours.</h2>
+          <ol class="steps">
+            <li>
+              <span>01</span>
+              <h3>Listen</h3>
+              <p>
+                Tell me the games, the software, the room, and the noise you
+                will not live with.
+              </p>
+            </li>
+            <li>
+              <span>02</span>
+              <h3>Spec</h3>
+              <p>
+                A one-page build comes back with the reason beside every part.
+                Nothing extra for the look of the list.
+              </p>
+            </li>
+            <li>
+              <span>03</span>
+              <h3>Assemble</h3>
+              <p>
+                Sleeved where it matters, tied where it does not, then run under
+                a real load. Not a ten-minute demo.
+              </p>
+            </li>
+            <li>
+              <span>04</span>
+              <h3>Hand off</h3>
+              <p>
+                You leave with thermals, a fan curve, and 30 days if the desk
+                feels different from the bench.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band" id="parts">
+        <div class="wrap">
+          <p class="kicker">The short list</p>
+          <h2>Parts I will buy again.</h2>
+          <p class="lede lede-narrow">
+            I do not keep a warehouse. I keep cases, coolers, and power supplies
+            that have already survived more than one build.
+          </p>
+          <ul class="ledger">
+            <li>
+              <h3>Cases</h3>
+              <p>
+                Fronts that breathe without a whistle.
+                <span>Lancool, Torrent, sandwich SFF.</span>
+              </p>
+            </li>
+            <li>
+              <h3>Cooling</h3>
+              <p>
+                Air unless the workload or the volume says otherwise.
+                <span>Noctua, Thermalright, Arctic.</span>
+              </p>
+            </li>
+            <li>
+              <h3>Graphics</h3>
+              <p>
+                The card that holds the frame rate you named.
+                <span>Not the one with the brighter box.</span>
+              </p>
+            </li>
+            <li>
+              <h3>Memory</h3>
+              <p>
+                Kits whose profiles have already posted on this bench.
+                <span>DDR5 at the speed the CPU likes.</span>
+              </p>
+            </li>
+            <li>
+              <h3>Power</h3>
+              <p>
+                One family, sized with headroom.
+                <span>Seasonic. Not doubled for drama.</span>
+              </p>
+            </li>
+            <li>
+              <h3>Cables</h3>
+              <p>
+                Sleeved where your eye lands. Tied everywhere else.
+                <span>Photographed before the panel goes on.</span>
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band band-paper" id="notes">
+        <div class="wrap notes-grid">
+          <div>
+            <p class="kicker">Bench notes</p>
+            <h2>Numbers you can take home.</h2>
+            <p class="lede lede-ink">
+              Every handoff includes the readings from the bench. These are
+              the kind of notes that leave with the machine.
+            </p>
+          </div>
+          <article class="note">
+            <p class="when">Night Market · idle</p>
+            <p>
+              Side panel on, fans settled. The note says where the meter sat on
+              the desk, and the GPU curve stays quiet until the card is actually
+              warm.
+            </p>
+          </article>
+          <article class="note">
+            <p class="when">Pocket Forge · fit</p>
+            <p>
+              Eleven liters, a full GPU, and a shorter power run so the shelf
+              door still closes. The photo shows the run, not a render.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="band brief" id="brief">
+        <div class="wrap brief-grid">
+          <div>
+            <p class="kicker">Book the bench</p>
+            <h2>Tell me what the PC has to do.</h2>
+            <p class="lede">
+              A short brief is enough: what you play or make, where it will sit,
+              and the budget. I answer with a one-page spec.
+            </p>
+          </div>
+          <div class="order-card">
+            <div class="order-top">
+              <p>Work order</p>
+              <p>WG · bench</p>
+            </div>
+            <form class="order">
+              <label>
+                Name
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  maxlength="80"
+                  autocomplete="name"
+                />
+              </label>
+              <label>
+                What should it be good at?
+                <textarea
+                  id="intent"
+                  name="intent"
+                  required
+                  minlength="12"
+                  maxlength="400"
+                  placeholder="1440p, late nights, quiet enough for a call."
+                ></textarea>
+              </label>
+              <div class="order-row">
+                <label>
+                  Budget
+                  <select id="budget" name="budget" required>
+                    <option value="under">Under $1,500</option>
+                    <option value="1500" selected>$1,500 to $2,500</option>
+                    <option value="2500">$2,500 to $4,000</option>
+                    <option value="4000">$4,000 and up</option>
+                  </select>
+                </label>
+                <label>
+                  Where it sits
+                  <select id="desk" name="desk" required>
+                    <option value="desk">On a desk</option>
+                    <option value="small">In a small room</option>
+                    <option value="living">By the television</option>
+                  </select>
+                </label>
+              </div>
+              <button class="btn btn-ink" type="submit">Save the brief</button>
+              <p class="form-note">
+                This preview keeps the brief in the browser. Nothing is sent.
+              </p>
+            </form>
+            <div class="order-done" hidden tabindex="-1" role="status">
+              <p class="kicker">Saved on this page</p>
+              <h3>Brief for <span data-out="name"></span></h3>
+              <dl>
+                <div>
+                  <dt>Good at</dt>
+                  <dd data-out="intent"></dd>
+                </div>
+                <div>
+                  <dt>Budget</dt>
+                  <dd data-out="budget"></dd>
+                </div>
+                <div>
+                  <dt>Sits</dt>
+                  <dd data-out="desk"></dd>
+                </div>
+              </dl>
+              <p>
+                On the live bench this would come back as a one-page spec.
+                Here it stays in the browser until you refresh or write another.
+              </p>
+              <button class="btn btn-ink order-reset" type="button">Write another</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap foot">
+        <div>
+          <p class="wordmark">Winnie<span>Gaming</span></p>
+          <p>PC building, by hand.</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="#builds">Builds</a>
+          <a href="#bench">Bench</a>
+          <a href="#parts">Parts</a>
+          <a href="#notes">Notes</a>
+          <a href="#brief">Book the bench</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="sheet" aria-labelledby="sheet-title">
+      <div class="sheet-card">
+        <div class="sheet-top">
+          <p class="kicker">Build sheet</p>
+          <button class="sheet-close" type="button">Close</button>
+        </div>
+        <h2 id="sheet-title"></h2>
+        <div class="sheet-body"></div>
+      </div>
+    </dialog>
+
+    <script src="main.js"></script>
+  </body>
+</html>
