@@ -127,12 +127,21 @@ a {
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--serif);
   font-size: 28px;
   line-height: 1;
   letter-spacing: -0.03em;
   text-decoration: none;
   color: var(--paper);
+}
+
+.wordmark img {
+  width: 36px;
+  height: 36px;
+  margin-right: 10px;
+  object-fit: cover;
 }
 
 .wordmark span {
@@ -805,7 +814,7 @@ textarea {
 }
 
 .foot .wordmark {
-  display: block;
+  display: flex;
   margin-bottom: 8px;
   color: var(--paper);
 }
@@ -1037,6 +1046,12 @@ textarea {
 
   .nav-book {
     padding-inline: 12px;
+  }
+
+  .wordmark img {
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
   }
 
   .wordmark span {
