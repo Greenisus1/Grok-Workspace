@@ -507,11 +507,18 @@ h2 {
   color: var(--mist);
 }
 
-.pay-or {
-  max-width: 16rem;
-  margin: 8px 0 0;
+.else-line {
+  margin: 0 0 8px;
   color: var(--mist);
-  font-size: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.else-line span {
+  display: block;
+  margin-bottom: 4px;
 }
 
 .pay-line {
