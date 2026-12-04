@@ -74,8 +74,7 @@ sheetBody.addEventListener("click", (event) => {
   const start = event.target.closest("[data-start]");
   if (!start) return;
   showForm();
-  document.querySelector("#intent").value = `Start from ${start.dataset.buildName}.`;
-  document.querySelector("#budget").value = start.dataset.budget;
+  document.querySelector("#intent").value = `Quote for ${start.dataset.buildName}.`;
   document.querySelector("#desk").value = start.dataset.desk;
   dialog.close();
   document.querySelector("#brief").scrollIntoView({
@@ -94,12 +93,12 @@ form.addEventListener("submit", (event) => {
   const data = new FormData(form);
   const name = String(data.get("name")).trim();
   const intent = String(data.get("intent")).trim();
-  const budgetLabel = form.querySelector("#budget").selectedOptions[0].textContent;
+  const payLabel = form.querySelector("#pay").selectedOptions[0].textContent;
   const deskLabel = form.querySelector("#desk").selectedOptions[0].textContent;
 
   success.querySelector("[data-out='name']").textContent = name;
   success.querySelector("[data-out='intent']").textContent = intent;
-  success.querySelector("[data-out='budget']").textContent = budgetLabel;
+  success.querySelector("[data-out='pay']").textContent = payLabel;
   success.querySelector("[data-out='desk']").textContent = deskLabel;
 
   form.hidden = true;

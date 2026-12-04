@@ -498,6 +498,62 @@ h2 {
   color: var(--mist);
 }
 
+.pay-or {
+  max-width: 16rem;
+  margin: 8px 0 0;
+  color: var(--mist);
+  font-size: 14px;
+}
+
+.pay-line {
+  margin-top: 16px;
+  color: var(--paper);
+  font-size: 18px;
+}
+
+.pay-line span {
+  font-family: var(--serif);
+  font-size: 32px;
+  letter-spacing: -0.03em;
+  color: var(--brass);
+}
+
+.ways {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.ways li {
+  padding: 16px 18px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--brass);
+}
+
+.ways span {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+}
+
+.ways strong {
+  display: block;
+  margin: 8px 0 6px;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.ways p {
+  color: var(--mist);
+  font-size: 15px;
+}
+
 .build-more {
   display: none;
 }
@@ -821,6 +877,10 @@ textarea {
 }
 
 @media (min-width: 720px) {
+  .ways {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .ruler {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
