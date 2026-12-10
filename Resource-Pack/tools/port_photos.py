@@ -17,8 +17,9 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "src" / "main" / "resources"
+ASSETS = ROOT
 PHOTO_DIR = ROOT / "tools" / "photos"
+MOD_TEXTURES = ROOT.parent / "mod" / "src" / "main" / "resources" / "assets" / "realism" / "textures" / "block"
 SIZE = 128
 JAR = Path.home() / ".gradle/caches/fabric-loom/26.3/minecraft-client.jar"
 
@@ -423,7 +424,7 @@ def preview() -> None:
     tile = 128
     sheet = Image.new("RGB", (tile * 6, tile * 3), (24, 26, 28))
     folder = ASSETS / "assets" / "minecraft" / "textures" / "block"
-    mod_folder = ASSETS / "assets" / "realism" / "textures" / "block"
+    mod_folder = MOD_TEXTURES
     for index, name in enumerate(names):
         path = mod_folder / f"{name}.png"
         if not path.exists():
@@ -454,7 +455,7 @@ def main() -> None:
     for name in names:
         rgb, alpha = render(name)
         save(folder / f"{name}.png", rgb, alpha)
-    mod_folder = ASSETS / "assets" / "realism" / "textures" / "block"
+    mod_folder = MOD_TEXTURES
     for name, key in (("marble", "marble"), ("slate", "slate"), ("stone", "stone"), ("cobblestone", "cobble"),
                       ("deepslate", "deepslate"), ("oak", "oak_planks"), ("spruce", "spruce_planks"),
                       ("sandstone", "sandstone"), ("brick", "bricks"), ("dirt", "dirt")):

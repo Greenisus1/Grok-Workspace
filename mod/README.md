@@ -1,12 +1,13 @@
 # Realism
 
-A Fabric mod for Minecraft 26.3. It replaces block textures with original photorealistic art, adds building shapes, and gives loose ground and dropped items some everyday physics.
+A Fabric mod for Minecraft 26.3. It adds building shapes, loose-ground physics, and trees with round trunks and random branches. The photographs live in the `Resource-Pack` folder next to this one.
 
 ## Install
 
 1. Install Minecraft **26.3** with **Java 25**.
 2. Install Fabric Loader **0.20.1** and Fabric API **0.169.0+26.3**.
-3. Put `realism-1.0.0.jar` from `build/libs` into your `mods` folder.
+3. From this folder, run `./gradlew build` and put `build/libs/realism-1.0.0.jar` in your `mods` folder.
+4. Copy `Resource-Pack` into `resourcepacks` and turn it on.
 
 New blocks are in the **Realism** creative tab.
 
@@ -31,4 +32,4 @@ Dirt, grass, coarse dirt, rooted dirt, podzol, mycelium, paths, farmland, mud, c
 
 ## Textures
 
-Block textures are real photographs, resized from CC0 scans on Poly Haven. `tools/port_photos.py` downloads them and ports each one onto the matching block. The source list is in `PHOTO_CREDITS.md`. Animated strips such as water and lava are left alone, because a still photo would break the animation. Grass and leaves are not biome-tinted, so the photos keep their real colors.
+The photos are the `Resource-Pack` folder. `Resource-Pack/tools/port_photos.py` downloads the CC0 Poly Haven pictures and ports them. Animated strips such as water and lava stay vanilla.
