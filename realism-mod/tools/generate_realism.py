@@ -200,15 +200,7 @@ def style_array(name: str, size: int = SIZE) -> tuple[np.ndarray, np.ndarray | N
     detail = fbm(size, seed, 5, 3)
     fine = fbm(size, seed + 3, 3, 8)
     if kind == "leaves":
-        color = leaf_color(name)
-        shade = 0.35 + (detail - 0.5) * 0.9 + (fine - 0.5) * 0.45
-        rgb = tint(np.clip(shade, 0.05, 1.0), color, 0.65)
-        veins = np.abs(periodic_noise(size, 7, seed + 4) - 0.5) < 0.02
-        rgb[veins] *= 0.45
-        holes = fine > 0.58
-        alpha = np.where(holes, 0, 235)
-        alpha = np.where((fine > 0.5) & ~holes, 120, alpha)
-        return rgb, alpha
+        return leaf_texture(name, size)
     if kind == "plant":
         return plant_image(name, size)
     if kind == "log_side":
@@ -386,56 +378,62 @@ def sand_color(name: str) -> tuple[int, int, int]:
     return (214, 202, 156)
 
 
+def shade_color(shade: np.ndarray, color: tuple[int, int, int]) -> np.ndarray:
+    """Paint a luminance map with one material color. Highlights warm slightly, they do not shift hue."""
+    tone = np.array(color, dtype=np.float64)
+    tone = tone / max(float(tone.mean()), 1.0)
+    level = shade * float(np.mean(color))
+    rgb = level[:, :, None] * tone
+    warm = np.clip(shade - 0.92, 0, None)
+    rgb[:, :, 0] += warm * 12
+    rgb[:, :, 2] -= warm * 8
+    return np.clip(rgb, 0, 255)
+
+
 def stone(name: str, size: int) -> np.ndarray:
     seed = seed_of(name)
     detail = fbm(size, seed, 5, 3)
-    fine = fbm(size, seed + 9, 2, 12)
-    color = (132, 130, 126)
+    fine = fbm(size, seed + 9, 3, 14)
+    color = (148, 144, 136)
     if "granite" in name:
-        color = (156, 112, 96)
+        color = (168, 122, 104)
     elif "diorite" in name:
-        color = (210, 210, 208)
+        color = (214, 212, 206)
     elif "andesite" in name:
-        color = (128, 128, 128)
+        color = (136, 136, 134)
     elif "tuff" in name:
-        color = (112, 114, 100)
+        color = (128, 126, 112)
     elif "calcite" in name:
-        color = (228, 226, 220)
+        color = (226, 224, 216)
     elif "basalt" in name:
-        color = (78, 78, 84)
+        color = (72, 72, 76)
     elif "blackstone" in name:
-        color = (48, 44, 52)
+        color = (46, 44, 48)
     elif "end_stone" in name:
-        color = (222, 224, 168)
+        color = (214, 210, 156)
     elif "prismarine" in name:
-        color = (92, 158, 148)
+        color = (88, 150, 140)
     elif "mossy" in name:
-        color = (92, 112, 72)
-    rgb = tint(detail, color, 0.65)
-    rgb += (fine[:, :, None] - 0.5) * 18
-    ridges = np.abs(periodic_noise(size, 6, seed + 4) - 0.5)
-    crack = ridges < 0.025
-    rgb[crack] *= 0.45
-    return rgb
+        color = (104, 118, 84)
+    shade = 0.86 + (detail - 0.5) * 0.28 + (fine - 0.5) * 0.1
+    crack = (np.abs(fbm(size, seed + 4, 4, 3) - 0.5) < 0.008) & (detail > 0.55)
+    shade = np.where(crack, shade * 0.72, shade)
+    return shade_color(shade, color)
 
 
 def cobble(name: str, size: int, color: tuple[int, int, int]) -> np.ndarray:
-    _, border, cell = worley(size, 6, seed_of(name))
-    rng = np.random.default_rng(seed_of(name) + 5)
-    palette = rng.normal(loc=np.array(color), scale=12, size=(36, 3))
-    rgb = palette[cell % 36]
-    mortar = border < 0.012
-    rgb[mortar] = np.array(color) * 0.45
-    grit = fbm(size, seed_of(name) + 2, 3, 8)
-    rgb *= (0.88 + grit * 0.2)[:, :, None]
-    return rgb
+    _, border, cell = worley(size, 5, seed_of(name))
+    brightness = 0.78 + np.random.default_rng(seed_of(name) + 5).random(36) * 0.32
+    grit = fbm(size, seed_of(name) + 2, 3, 10)
+    shade = brightness[cell % 36] * (0.94 + (grit - 0.5) * 0.12)
+    shade = np.where(border < 0.007, shade * 0.8, shade)
+    return shade_color(shade, color)
 
 
 def bricks(name: str, size: int, color: tuple[int, int, int]) -> np.ndarray:
     rows = 8
-    rgb = np.zeros((size, size, 3))
     rng = np.random.default_rng(seed_of(name))
-    mortar = max(2, size // 32)
+    mortar = max(2, size // 28)
     row_h = size // rows
     ys = np.arange(size)
     xs = np.arange(size)
@@ -444,146 +442,177 @@ def bricks(name: str, size: int, color: tuple[int, int, int]) -> np.ndarray:
     shift = np.where(row % 2 == 0, 0, row_h // 2)
     local_x = (xs[None, :] + shift[:, None]) % (row_h * 2)
     brick = (local_y[:, None] > mortar) & (local_y[:, None] < row_h - 1) & (local_x > mortar) & (local_x < row_h * 2 - mortar)
-    grain = fbm(size, seed_of(name), 4, 4)
-    base = np.array(color, dtype=np.float64)
-    jitter = rng.random((rows, 8, 3)) * 24 - 12
+    grain = fbm(size, seed_of(name), 4, 6)
+    bright = 0.9 + rng.random((rows, 8)) * 0.16
     brick_row = np.clip(row, 0, rows - 1)
     brick_col = ((xs[None, :] + shift[:, None]) // (row_h * 2)) % 8
-    chosen = jitter[brick_row[:, None], brick_col]
-    rgb[:] = (base + chosen) * (0.78 + grain * 0.28)[:, :, None]
-    rgb[~brick] = base * 0.42
-    return rgb
+    shade = bright[brick_row[:, None], brick_col] * (0.94 + (grain - 0.5) * 0.12)
+    shade = np.where(brick, shade, 0.42)
+    return shade_color(shade, color)
 
 
 def planks(name: str, size: int) -> np.ndarray:
     if "spruce" in name:
-        color = (112, 84, 52)
+        color = (118, 88, 54)
     elif "birch" in name:
-        color = (206, 192, 148)
+        color = (198, 176, 128)
     elif "jungle" in name:
-        color = (154, 112, 78)
+        color = (156, 110, 72)
     elif "acacia" in name:
-        color = (176, 98, 58)
+        color = (176, 102, 62)
     elif "dark_oak" in name:
-        color = (72, 48, 26)
+        color = (78, 52, 30)
     elif "cherry" in name:
-        color = (214, 168, 164)
+        color = (198, 150, 140)
     elif "mangrove" in name:
-        color = (122, 58, 52)
+        color = (124, 64, 54)
     elif "crimson" in name:
-        color = (122, 52, 78)
+        color = (124, 54, 74)
     elif "warped" in name:
-        color = (52, 112, 102)
+        color = (58, 112, 102)
     elif "bamboo" in name:
-        color = (196, 168, 78)
+        color = (186, 156, 78)
     elif "pale" in name:
-        color = (196, 186, 176)
+        color = (188, 176, 162)
     else:
-        color = (168, 132, 78)
+        color = (164, 122, 72)
     seed = seed_of(name)
+    grain = fbm(size, seed, 4, 3)
+    grain = np.repeat(grain.mean(axis=1)[:, None], size, axis=1)
+    fine = fbm(size, seed + 2, 2, 12)
     ys = np.arange(size)
-    board = (ys // (size // 4))
-    grain = fbm(size, seed, 4, 2)
-    line = np.sin(ys / size * np.pi * 46) ** 12
-    rgb = tint(grain, color, 0.45)
-    rgb *= (0.92 + (board % 2)[:, None] * 0.08)[:, :, None]
-    seam = (ys % (size // 4)) < max(1, size // 64)
-    rgb[seam] *= 0.55
-    rgb *= (1 - line * 0.18)[:, None, None]
-    knot = periodic_noise(size, 2, seed + 11)
-    rgb[knot > 0.82] *= 0.7
-    return rgb
+    boards = size // 4
+    shade = 0.9 + (grain - 0.5) * 0.22 + (fine - 0.5) * 0.06
+    shade = shade * (0.94 + ((ys // boards) % 2)[:, None] * 0.08)
+    shade[(ys % boards) < max(1, size // 80)] *= 0.62
+    return shade_color(shade, color)
 
 
 def bark(name: str, size: int, vertical: bool) -> np.ndarray:
     if "spruce" in name:
-        color = (86, 68, 42)
+        color = (92, 72, 46)
     elif "birch" in name:
-        color = (220, 218, 210)
+        color = (214, 208, 196)
     elif "cherry" in name:
-        color = (78, 52, 58)
+        color = (92, 58, 62)
     elif "dark_oak" in name:
-        color = (52, 40, 26)
+        color = (58, 44, 30)
     elif "acacia" in name:
-        color = (112, 104, 96)
+        color = (118, 108, 96)
     elif "jungle" in name:
-        color = (92, 74, 42)
+        color = (102, 78, 46)
     elif "mangrove" in name:
-        color = (78, 58, 46)
+        color = (86, 62, 48)
     elif "crimson" in name:
-        color = (112, 48, 68)
+        color = (118, 52, 68)
     elif "warped" in name:
-        color = (58, 92, 92)
+        color = (62, 98, 96)
     elif "pale" in name:
-        color = (188, 184, 176)
+        color = (186, 178, 166)
     else:
-        color = (98, 78, 48)
+        color = (108, 82, 52)
     seed = seed_of(name)
-    warp = fbm(size, seed, 4, 3)
-    columns = (np.arange(size)[None, :] / size + (warp - 0.5) * 0.08) % 1.0
-    ridges = 0.5 + 0.5 * np.sin(columns * np.pi * (22 if vertical else 8))
-    shade = 0.4 + warp * 0.35 + ridges * 0.25
-    rgb = tint(shade, color, 0.45)
-    rgb[ridges < 0.22] *= 0.42
-    return rgb
+    coarse = fbm(size, seed, 4, 2)
+    axis = 0 if vertical else 1
+    ridges = np.repeat(coarse.mean(axis=axis, keepdims=True), size, axis=axis)
+    fine = fbm(size, seed + 3, 2, 8)
+    shade = 0.78 + (ridges - 0.5) * 0.4 + (fine - 0.5) * 0.1
+    shade = np.where(ridges < np.quantile(ridges, 0.18), shade * 0.48, shade)
+    return shade_color(shade, color)
 
 
 def log_top(name: str, size: int) -> np.ndarray:
-    color = (186, 154, 102) if "birch" not in name else (210, 196, 150)
+    color = (176, 140, 88)
+    if "birch" in name:
+        color = (206, 186, 142)
     if "spruce" in name:
-        color = (128, 100, 62)
+        color = (132, 102, 64)
     if "dark_oak" in name:
-        color = (92, 70, 42)
+        color = (98, 74, 46)
     if "cherry" in name:
-        color = (196, 160, 150)
+        color = (186, 142, 128)
     if "crimson" in name:
-        color = (142, 72, 92)
+        color = (142, 74, 88)
     if "warped" in name:
-        color = (88, 140, 132)
+        color = (92, 138, 128)
+    seed = seed_of(name)
     yy, xx = np.mgrid[0:size, 0:size]
+    warp = fbm(size, seed, 3, 4)
     dist = np.sqrt((xx - size / 2) ** 2 + (yy - size / 2) ** 2) / (size / 2)
-    rings = 0.5 + 0.5 * np.sin(dist * 38)
-    grain = fbm(size, seed_of(name), 3, 4)
-    rgb = tint(rings * 0.55 + grain * 0.45, color, 0.5)
-    rgb[dist > 0.92] *= 0.55
-    return rgb
+    dist = dist + (warp - 0.5) * 0.07
+    rings = 0.5 + 0.5 * np.sin(dist * 13 + warp * 8)
+    grain = fbm(size, seed + 2, 3, 6)
+    shade = 0.9 + (rings - 0.5) * 0.07 + (grain - 0.5) * 0.14
+    shade = np.where(dist > 0.92, shade * 0.7, shade)
+    return shade_color(shade, color)
 
 
 def grains(name: str, size: int, color: tuple[int, int, int], cells: int) -> np.ndarray:
-    _, border, cell = worley(size, cells, seed_of(name))
-    rng = np.random.default_rng(seed_of(name))
-    palette = np.clip(rng.normal(loc=np.array(color), scale=14, size=(cells * cells, 3)), 0, 255)
-    rgb = palette[cell % palette.shape[0]]
-    rgb[border < 0.008] *= 0.75
-    return rgb
+    seed = seed_of(name)
+    fine = fbm(size, seed, 3, max(8, cells))
+    mid = fbm(size, seed + 1, 3, 4)
+    shade = 0.9 + (fine - 0.5) * 0.16 + (mid - 0.5) * 0.08
+    return shade_color(shade, color)
 
 
 def dirt(name: str, size: int) -> np.ndarray:
-    color = (122, 86, 58)
+    color = (126, 88, 58)
     if "mud" in name:
-        color = (68, 58, 58)
+        color = (74, 62, 56)
     if "rooted" in name:
-        color = (112, 84, 58)
+        color = (118, 86, 58)
     if "coarse" in name:
-        color = (108, 80, 52)
-    base = grains(name, size, color, 14)
-    pebbles = fbm(size, seed_of(name) + 1, 2, 10)
-    base[pebbles > 0.78] = np.array([92, 90, 86])
+        color = (112, 80, 52)
+    seed = seed_of(name)
+    clump = fbm(size, seed, 5, 4)
+    fine = fbm(size, seed + 2, 3, 12)
+    shade = 0.78 + (clump - 0.5) * 0.36 + (fine - 0.5) * 0.12
+    shade = np.where(fine > 0.78, shade * 0.7, shade)
     if "farmland" in name:
         ys = np.arange(size)
-        seam = (ys % (size // 4)) < 3
-        base[seam] *= 0.5
-    return base
+        shade = shade.copy()
+        shade[(ys % (size // 4)) < 3] *= 0.55
+    return shade_color(shade, color)
 
 
 def grass_top(size: int, seed: int) -> np.ndarray:
-    # Neutral enough for biome tint, with clumps and gaps so it does not look flat.
-    detail = fbm(size, seed, 5, 3)
-    fine = fbm(size, seed + 2, 3, 10)
-    clumps = fbm(size, seed + 9, 3, 2)
-    shade = 0.55 + (detail - 0.5) * 1.1 + (fine - 0.5) * 0.55 + (clumps - 0.5) * 0.7
-    shade = np.where(fine > 0.68, shade * 0.62, shade)
-    return tint(np.clip(shade, 0.08, 1.0), (168, 180, 140), 0.25)
+    rng = np.random.default_rng(seed)
+    image = Image.new("RGB", (size, size), (62, 88, 38))
+    draw = ImageDraw.Draw(image)
+    for _ in range(size * 22):
+        x = int(rng.integers(0, size))
+        y = int(rng.integers(0, size))
+        length = int(rng.integers(3, 11))
+        angle = float(rng.uniform(0, np.pi * 2))
+        x2 = x + int(np.cos(angle) * length)
+        y2 = y + int(np.sin(angle) * length)
+        green = int(rng.integers(78, 146))
+        color = (int(green * 0.55), green, int(green * 0.3))
+        draw.line((x, y, x2, y2), fill=color, width=1)
+    shade = 0.9 + (fbm(size, seed, 3, 2) - 0.5) * 0.16
+    return np.clip(np.asarray(image).astype(np.float64) * shade[:, :, None], 0, 255)
+
+
+def leaf_texture(name: str, size: int) -> tuple[np.ndarray, np.ndarray]:
+    color = np.array(leaf_color(name), dtype=np.float64)
+    rng = np.random.default_rng(seed_of(name))
+    image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    for _ in range(70):
+        cx = float(rng.uniform(-4, size + 4))
+        cy = float(rng.uniform(-4, size + 4))
+        length = float(rng.uniform(size * 0.1, size * 0.22))
+        width = length * float(rng.uniform(0.28, 0.42))
+        angle = float(rng.uniform(0, np.pi * 2))
+        tip = (cx + np.cos(angle) * length, cy + np.sin(angle) * length)
+        base = (cx - np.cos(angle) * length * 0.35, cy - np.sin(angle) * length * 0.35)
+        left = (cx + np.cos(angle + 1.6) * width, cy + np.sin(angle + 1.6) * width)
+        right = (cx + np.cos(angle - 1.6) * width, cy + np.sin(angle - 1.6) * width)
+        scale = float(rng.uniform(0.78, 1.15))
+        fill = tuple(int(np.clip(channel * scale, 0, 255)) for channel in color)
+        draw.polygon([tip, left, base, right], fill=fill + (210,))
+    array = np.asarray(image).astype(np.float64)
+    return array[:, :, :3], array[:, :, 3]
 
 
 def overlay(size: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
@@ -667,14 +696,14 @@ def metal(name: str, size: int) -> np.ndarray:
         color = (168, 122, 214)
     else:
         color = (196, 196, 198)
-    ys = np.linspace(0, 1, size)
-    brush = 0.5 + 0.5 * np.sin(ys * np.pi * 70)
-    detail = fbm(size, seed_of(name), 4, 4)
-    shade = 0.32 + detail * 0.5 + brush[:, None] * 0.28
-    rgb = tint(shade, color, 0.45)
-    highlight = detail > 0.8
-    rgb[highlight] = np.clip(rgb[highlight] + 30, 0, 255)
-    return rgb
+    detail = fbm(size, seed_of(name), 5, 3)
+    brush = np.repeat(detail.mean(axis=1)[:, None], size, axis=1)
+    fine = fbm(size, seed_of(name) + 2, 2, 12)
+    fine = np.repeat(fine.mean(axis=1)[:, None], size, axis=1)
+    shade = 0.82 + (brush - 0.5) * 0.2 + (fine - 0.5) * 0.06
+    band = np.exp(-((np.linspace(-1, 1, size) - 0.2) ** 2) / 0.18)[:, None]
+    shade = shade * (0.9 + 0.16 * band)
+    return shade_color(shade, color)
 
 
 def wool(name: str, size: int) -> np.ndarray:
@@ -688,43 +717,34 @@ def glass(name: str, size: int) -> tuple[np.ndarray, np.ndarray]:
     if name.startswith("glass") or name == "glass":
         color = (214, 228, 230)
     detail = fbm(size, seed_of(name), 3, 2)
-    rgb = tint(0.8 + detail * 0.15, color, 0.1)
-    yy, xx = np.mgrid[0:size, 0:size]
-    streak = ((xx + yy) % (size // 2)) < 2
-    rgb[streak] = np.clip(rgb[streak] + 28, 0, 255)
-    alpha = np.full((size, size), 78)
-    alpha[streak] = 130
+    rgb = shade_color(0.9 + (detail - 0.5) * 0.08, color)
+    alpha = np.full((size, size), 70) + (detail - 0.5) * 24
     return rgb, alpha
 
 
 def marble(size: int, seed: int) -> np.ndarray:
     detail = fbm(size, seed, 5, 2)
-    veins = np.abs(periodic_noise(size, 4, seed + 8) - 0.5) < 0.03
-    veins |= np.abs(periodic_noise(size, 3, seed + 12) - 0.48) < 0.018
-    rgb = tint(0.78 + detail * 0.12, (232, 230, 226), 0.2)
-    rgb[veins] = (168, 170, 172)
-    return rgb
+    veins = np.abs(fbm(size, seed + 8, 4, 2) - 0.5) < 0.018
+    shade = 0.96 + (detail - 0.5) * 0.08
+    shade = np.where(veins, shade * 0.72, shade)
+    return shade_color(shade, (228, 226, 220))
 
 
 def layered(size: int, seed: int, color: tuple[int, int, int], horizontal: bool) -> np.ndarray:
     detail = fbm(size, seed, 4, 3)
-    axis = np.arange(size) / size
-    bands = 0.5 + 0.5 * np.sin(axis * np.pi * 18)
-    if horizontal:
-        shade = detail * 0.65 + bands[:, None] * 0.35
-    else:
-        shade = detail * 0.65 + bands[None, :] * 0.35
-    rgb = tint(shade, color, 0.55)
-    return rgb
+    bands = fbm(size, seed + 7, 3, 2)
+    axis = 1 if horizontal else 0
+    bands = np.repeat(bands.mean(axis=axis, keepdims=True), size, axis=axis)
+    shade = 0.74 + (detail - 0.5) * 0.22 + (bands - 0.5) * 0.16
+    return shade_color(np.clip(shade, 0.35, 1.15), color)
 
 
 def porous(size: int, seed: int, color: tuple[int, int, int]) -> np.ndarray:
-    nearest, _, _ = worley(size, 8, seed)
-    detail = fbm(size, seed, 3, 4)
-    shade = 0.45 + detail * 0.4
-    rgb = tint(shade, color, 0.4)
-    rgb[nearest > 0.07] *= 0.55
-    return rgb
+    nearest, _, _ = worley(size, 16, seed)
+    detail = fbm(size, seed, 3, 5)
+    shade = 0.82 + (detail - 0.5) * 0.2
+    shade = np.where(nearest < 0.016, shade * 0.64, shade)
+    return shade_color(shade, color)
 
 
 def plant_image(name: str, size: int) -> tuple[np.ndarray, np.ndarray]:
