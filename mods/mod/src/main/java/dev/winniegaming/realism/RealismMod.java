@@ -15,7 +15,7 @@ public class RealismMod implements ModInitializer {
 	public void onInitialize() {
 		RealismBlocks.initialize();
 		LooseBlockPhysics.initialize();
-		LOGGER.info("Realism loaded: photoreal textures, extra shapes, loose-ground physics");
+		LOGGER.info("Realism loaded: photoreal textures, extra shapes, fluids, and waves");
 	}
 
 	public static Identifier id(String path) {

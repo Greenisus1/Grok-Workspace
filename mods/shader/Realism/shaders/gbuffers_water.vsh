@@ -1,17 +1,22 @@
 #version 330 compatibility
 
-out vec2 texCoord;
-out vec2 lightCoord;
-out vec4 vertexColor;
-out vec3 viewPos;
-out vec3 worldNormal;
+uniform mat4 gbufferModelViewInverse;
+uniform vec3 cameraPosition;
+
+out vec2 vTexCoord;
+out vec2 vLightCoord;
+out vec4 vVertexColor;
+out vec3 vViewPos;
+out vec3 vViewNormal;
+out vec3 vWorldPos;
 
 void main() {
     vec4 view = gl_ModelViewMatrix * gl_Vertex;
     gl_Position = gl_ProjectionMatrix * view;
-    viewPos = view.xyz;
-    texCoord = gl_MultiTexCoord0.xy;
-    lightCoord = (gl_TextureMatrix[1] * gl_MultiTexCoord1).xy;
-    vertexColor = gl_Color;
-    worldNormal = gl_NormalMatrix * gl_Normal;
+    vViewPos = view.xyz;
+    vTexCoord = gl_MultiTexCoord0.xy;
+    vLightCoord = (gl_TextureMatrix[1] * gl_MultiTexCoord1).xy;
+    vVertexColor = gl_Color;
+    vViewNormal = gl_NormalMatrix * gl_Normal;
+    vWorldPos = (gbufferModelViewInverse * view).xyz + cameraPosition;
 }

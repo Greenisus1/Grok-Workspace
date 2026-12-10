@@ -6,6 +6,9 @@
 		"LevelLoosePhysicsMixin",
 		"FallingBlockPhysicsMixin",
 		"ItemEntityPhysicsMixin",
+		"FluidBodyMixin",
+		"WaterFlowMixin",
+		"LavaFlowMixin",
 		"RoundLogMixin",
 		"TreeBranchMixin"
 	],
