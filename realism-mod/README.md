@@ -23,6 +23,8 @@ Each of stone, cobblestone, deepslate, oak, spruce, sandstone, brick, dirt, marb
 
 Marble is crafted from calcite. Slate is crafted from cobbled deepslate. The other shapes craft from the vanilla block. Slopes slide you downhill unless you sneak. Plates, beams, arches, and pillars fall when nothing is holding them up. Wood shapes float.
 
+Logs are round. Trees grown by the world or by saplings pick a random branch count, then run those limbs out and up, with a leaf cluster at each tip. Tall trunks also get a thicker round base.
+
 ## Physics
 
 Dirt, grass, coarse dirt, rooted dirt, podzol, mycelium, paths, farmland, mud, clay, moss, snow, soul sand, and soul soil fall when the block under them is removed. Sand and gravel already fall in vanilla. Falling blocks bounce once or twice before they settle. Dropped items bounce and tumble. Logs and planks float.

@@ -5,7 +5,9 @@
 	"mixins": [
 		"LevelLoosePhysicsMixin",
 		"FallingBlockPhysicsMixin",
-		"ItemEntityPhysicsMixin"
+		"ItemEntityPhysicsMixin",
+		"RoundLogMixin",
+		"TreeBranchMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
