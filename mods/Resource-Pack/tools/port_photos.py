@@ -8,6 +8,7 @@ resizes, rolls, and lightly recolors them so each block keeps the photograph.
 from __future__ import annotations
 
 import json
+import os
 import urllib.error
 import urllib.request
 import zipfile
@@ -20,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT
 PHOTO_DIR = ROOT / "tools" / "photos"
 MOD_TEXTURES = ROOT.parent / "mod" / "src" / "main" / "resources" / "assets" / "realism" / "textures" / "block"
-SIZE = 128
+SIZE = 8192
 JAR = Path.home() / ".gradle/caches/fabric-loom/26.3/minecraft-client.jar"
 
 # Poly Haven asset ids. Diffuse 1K JPGs are tileable photographs.
@@ -116,10 +117,10 @@ def download(asset: str) -> Path:
     dest = PHOTO_DIR / f"{asset}.jpg"
     if dest.exists() and dest.stat().st_size > 1000:
         return dest
-    url = f"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/{asset}/{asset}_diff_1k.jpg"
+    url = f"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/8k/{asset}/{asset}_diff_8k.jpg"
     request = urllib.request.Request(url, headers={"User-Agent": "realism-mod/1.0 (CC0 texture port)"})
     try:
-        with urllib.request.urlopen(request, timeout=60) as handle:
+        with urllib.request.urlopen(request, timeout=180) as handle:
             dest.write_bytes(handle.read())
     except urllib.error.HTTPError:
         api = urllib.request.Request(
@@ -128,11 +129,11 @@ def download(asset: str) -> Path:
         )
         with urllib.request.urlopen(api, timeout=60) as handle:
             listing = json.load(handle)
-        jpg = listing["Diffuse"]["1k"]["jpg"]["url"]
+        jpg = listing["Diffuse"]["8k"]["jpg"]["url"]
         photo = urllib.request.Request(jpg, headers={"User-Agent": "realism-mod/1.0"})
-        with urllib.request.urlopen(photo, timeout=60) as handle:
+        with urllib.request.urlopen(photo, timeout=180) as handle:
             dest.write_bytes(handle.read())
-    print("downloaded", asset)
+    print("downloaded", asset, dest.stat().st_size // (1024 * 1024), "MB")
     return dest
 
 
@@ -142,18 +143,15 @@ def load_photo(key: str) -> Image.Image:
 
 
 def fit(image: Image.Image, name: str) -> np.ndarray:
-    image = image.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
-    array = np.asarray(image).astype(np.float64)
-    shift = seed_of(name)
-    array = np.roll(array, shift % SIZE, axis=0)
-    array = np.roll(array, (shift // 3) % SIZE, axis=1)
-    return array
+    if image.size != (SIZE, SIZE):
+        image = image.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+    return np.asarray(image).astype(np.float32)
 
 
 def grade(array: np.ndarray, target: tuple[int, int, int], strength: float) -> np.ndarray:
     luminance = array.mean(axis=2, keepdims=True)
     mean = max(float(luminance.mean()), 1.0)
-    painted = np.array(target, dtype=np.float64) * (luminance / mean)
+    painted = np.array(target, dtype=np.float32) * (luminance / mean)
     return np.clip(array * (1.0 - strength) + painted * strength, 0, 255)
 
 
@@ -161,10 +159,10 @@ def save(path: Path, array: np.ndarray, alpha: np.ndarray | None = None) -> None
     path.parent.mkdir(parents=True, exist_ok=True)
     rgb = np.clip(array, 0, 255).astype(np.uint8)
     if alpha is None:
-        Image.fromarray(rgb, "RGB").save(path, optimize=True)
+        Image.fromarray(rgb, "RGB").save(path, compress_level=1)
         return
     image = np.dstack([rgb, np.clip(alpha, 0, 255).astype(np.uint8)])
-    Image.fromarray(image, "RGBA").save(path, optimize=True)
+    Image.fromarray(image, "RGBA").save(path, compress_level=1)
 
 
 def wood_key(name: str, kind: str) -> str:
@@ -242,6 +240,125 @@ def leaf_color(name: str) -> tuple[int, int, int] | None:
     if name.startswith("oak") or "oak_leaves" in name:
         return None
     return None
+
+
+def variant_key(name: str) -> str:
+    """Identical keys share one 8K file. Minecraft still sees a texture per block name."""
+    if name in ("grass_block_side", "podzol_side", "mycelium_side", "dirt_path_side"):
+        return "grass_side"
+    if "overlay" in name:
+        return "overlay"
+    if "leaves" in name or name in ("vine", "glow_lichen"):
+        return "leaves:" + (name if leaf_color(name) else "oak")
+    if name in ("grass_block_top", "short_grass", "tall_grass_top", "tall_grass_bottom", "fern"):
+        return "grass"
+    if "log_top" in name or name.endswith("_stem_top"):
+        if "birch" in name:
+            return "face:birch"
+        if "spruce" in name or "dark" in name:
+            return "face:spruce"
+        return "face:oak"
+    if "log" in name or name.endswith("_stem") or "bark" in name or name == "wood":
+        return "bark:" + wood_key(name, "bark")
+    if "planks" in name or "door" in name or "trapdoor" in name or "sign" in name or "hyphae" in name:
+        tint = "plain"
+        if "crimson" in name:
+            tint = "crimson"
+        elif "warped" in name:
+            tint = "warped"
+        elif "cherry" in name:
+            tint = "cherry"
+        return f"planks:{wood_key(name, 'planks')}:{tint}"
+    if "ore" in name or name.startswith("raw_"):
+        host = "deepslate" if "deepslate" in name else "netherrack" if "nether" in name else "stone"
+        gem = next((token for token in ("diamond", "emerald", "gold", "iron", "copper", "lapis", "redstone", "coal", "quartz", "debris") if token in name), "stone")
+        return f"ore:{host}:{gem}"
+    if "cobble" in name or name == "gravel":
+        if "moss" in name:
+            return "mossy_cobble"
+        return "gravel" if name == "gravel" else "cobble"
+    if "brick" in name:
+        if "nether" in name:
+            return "bricks:nether"
+        if "mud" in name:
+            return "bricks:mud"
+        if "stone" in name or "deepslate" in name or "end" in name:
+            return "stone_bricks"
+        return "bricks"
+    if "sandstone" in name:
+        return "sandstone"
+    if "red_sand" in name:
+        return "red_sand"
+    if "sand" in name:
+        return "sand"
+    if name in ("dirt", "coarse_dirt", "rooted_dirt", "farmland", "farmland_moist", "dirt_path_top", "podzol_top"):
+        return "soil" if "farm" in name or "coarse" in name or "podzol" in name else "dirt"
+    if "mud" in name:
+        return "mud"
+    if "mycelium" in name:
+        return "mycelium"
+    if "moss" in name:
+        return "moss"
+    if "deepslate" in name:
+        return "deepslate"
+    if name == "slate":
+        return "slate"
+    if "blackstone" in name:
+        return "blackstone"
+    if "netherrack" in name or "crimson_nylium" in name:
+        return "netherrack"
+    if "obsidian" in name or "netherite" in name or "coal_block" in name:
+        return "obsidian"
+    if "marble" in name:
+        return "marble"
+    if "diorite" in name:
+        return "diorite"
+    if "calcite" in name:
+        return "calcite"
+    if "granite" in name:
+        return "granite"
+    if "andesite" in name:
+        return "andesite"
+    if "tuff" in name:
+        return "tuff"
+    if "basalt" in name:
+        return "basalt"
+    if "end_stone" in name or "purpur" in name:
+        return "end_stone"
+    if "prismarine" in name:
+        return "prismarine"
+    if "snow" in name:
+        return "snow"
+    if "ice" in name:
+        return "ice:packed" if "packed" in name else "ice"
+    if "glass" in name:
+        color = dye(name)
+        return "glass:" + (name if color else "clear")
+    if "wool" in name or "carpet" in name:
+        return "wool:" + (name.split("_")[0] if dye(name) else "plain")
+    if "concrete" in name:
+        return "concrete:" + (name.split("_")[0] if dye(name) else "plain")
+    if "terracotta" in name:
+        return "terracotta:" + (name.split("_")[0] if dye(name) else "plain")
+    if "gold_block" in name:
+        return "metal:gold"
+    if "diamond_block" in name:
+        return "metal:diamond"
+    if "emerald_block" in name:
+        return "metal:emerald"
+    if "oxidized" in name:
+        return "metal:oxidized"
+    if "copper" in name and "block" in name:
+        return "metal:copper"
+    if "lapis_block" in name:
+        return "metal:lapis"
+    if "redstone_block" in name:
+        return "metal:redstone"
+    if "amethyst_block" in name:
+        return "metal:amethyst"
+    if "iron_block" in name:
+        return "metal:iron"
+    return "stone"
 
 
 def render(name: str) -> tuple[np.ndarray, np.ndarray | None]:
@@ -439,27 +556,46 @@ def preview() -> None:
     sheet.save(ROOT / "preview.png", optimize=True)
 
 
+def master_ready(path: Path) -> bool:
+    if not path.exists() or path.stat().st_size < 1000:
+        return False
+    with Image.open(path) as image:
+        return image.size == (SIZE, SIZE)
+
+
 def main() -> None:
-    cache: dict[str, Image.Image] = {}
-    original_load = load_photo
-
-    def cached(key: str) -> Image.Image:
-        if key not in cache:
-            cache[key] = original_load(key)
-        return cache[key]
-
-    globals()["load_photo"] = cached
     folder = ASSETS / "assets" / "minecraft" / "textures" / "block"
+    canon = ASSETS / "assets" / "realism" / "textures" / "block" / "8k"
+    canon.mkdir(parents=True, exist_ok=True)
     names = block_names()
-    print("porting", len(names), "block textures")
+    print("porting", len(names), "block names at", SIZE)
+    made: dict[str, Path] = {}
     for name in names:
-        rgb, alpha = render(name)
-        save(folder / f"{name}.png", rgb, alpha)
+        key = variant_key(name)
+        master = made.get(key)
+        dest = folder / f"{name}.png"
+        if master is None:
+            master = canon / (key.replace(":", "_") + ".png")
+            if master_ready(master):
+                print("reuse", key)
+            else:
+                rgb, alpha = render(name)
+                save(master, rgb, alpha)
+                print("encoded", key, master.stat().st_size // (1024 * 1024), "MB")
+                del rgb, alpha
+            made[key] = master
+        if dest.exists() or dest.is_symlink():
+            dest.unlink()
+        try:
+            os.link(master, dest)
+        except FileExistsError:
+            pass
     mod_folder = MOD_TEXTURES
     for name, key in (("marble", "marble"), ("slate", "slate"), ("stone", "stone"), ("cobblestone", "cobble"),
                       ("deepslate", "deepslate"), ("oak", "oak_planks"), ("spruce", "spruce_planks"),
                       ("sandstone", "sandstone"), ("brick", "bricks"), ("dirt", "dirt")):
-        save(mod_folder / f"{name}.png", fit(cached(key), "realism_" + name))
+        photo = load_photo(key).resize((256, 256), Image.Resampling.LANCZOS)
+        save(mod_folder / f"{name}.png", np.asarray(photo).astype(np.float32))
     strip_tints()
     credits()
     preview()
