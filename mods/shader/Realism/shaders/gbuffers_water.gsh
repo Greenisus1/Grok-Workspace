@@ -1,7 +1,7 @@
 #version 330 compatibility
 
 layout(triangles) in;
-layout(triangle_strip, max_vertices = 64) out;
+layout(triangle_strip, max_vertices = 256) out;
 
 uniform mat4 gbufferModelView;
 uniform mat4 gbufferModelViewInverse;
@@ -48,7 +48,7 @@ void emitAt(float u, float v) {
 }
 
 void main() {
-    const int n = 4;
+    const int n = 8;
     float stepSize = 1.0 / float(n);
     for (int row = 0; row < n; row++) {
         for (int col = 0; col < n - row; col++) {

@@ -29,7 +29,7 @@ void main() {
 
     vec3 n = normalize(worldNormal);
     if (surface > 0.5) {
-        float e = 0.15;
+        float e = 0.04;
         float h = realismWave(worldPos, frameTimeCounter);
         float hx = realismWave(worldPos + vec3(e, 0.0, 0.0), frameTimeCounter);
         float hz = realismWave(worldPos + vec3(0.0, 0.0, e), frameTimeCounter);
@@ -46,8 +46,10 @@ void main() {
     vec3 lit = lightSurface(water, n, viewPos, lightCoord, 96.0);
     vec3 sun = sunDirection();
     vec3 halfDir = normalize(sun + viewDir);
-    float glint = pow(max(dot(normalize(n), halfDir), 0.0), 220.0);
-    lit += glint * vec3(1.0, 0.96, 0.82) * 1.3;
-    lit = mix(lit, vec3(0.72, 0.86, 0.92), fresnel * 0.45);
+    float facing = max(dot(normalize(n), halfDir), 0.0);
+    float glint = pow(facing, 280.0);
+    float sheen = pow(facing, 24.0);
+    lit += (glint * 1.6 + sheen * 0.18) * vec3(1.0, 0.96, 0.82);
+    lit = mix(lit, vec3(0.78, 0.88, 0.94), fresnel * 0.55);
     pixelColor = vec4(lit, mix(0.62, 0.92, fresnel));
 }

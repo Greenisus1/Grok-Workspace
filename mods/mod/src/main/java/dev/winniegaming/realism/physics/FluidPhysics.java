@@ -108,9 +108,13 @@ public final class FluidPhysics {
 	}
 
 	public static double wave(double x, double z, double time) {
-		return Math.sin(x * 1.7 + time * 1.6) * 0.07
-			+ Math.sin(z * 1.3 - time * 1.3) * 0.06
-			+ Math.sin((x + z) * 0.55 + time * 0.9) * 0.05;
+		double swell = Math.sin(x * 0.85 + z * 1.15 + time * 1.3) * 0.08
+			+ Math.sin(-x * 1.25 + z * 0.45 - time * 1.05) * 0.05
+			+ Math.sin(x * 0.35 - z * 0.70 + time * 0.8) * 0.035;
+		double ripple = Math.sin(x * 3.2 + z * 2.4 - time * 2.4) * 0.016
+			+ Math.sin(-x * 2.1 + z * 4.6 + time * 2.8) * 0.012
+			+ Math.sin(x * 5.4 - z * 1.3 + time * 3.2) * 0.008;
+		return swell + ripple;
 	}
 
 	private static double density(Entity entity) {
