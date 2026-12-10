@@ -1,0 +1,57 @@
+# Photograph credits
+
+Block textures are photographs from [Poly Haven](https://polyhaven.com), used under CC0.
+The mod resizes each photo onto a block. It does not redraw it.
+
+- `american_walnut_veneer` (oak_face): https://polyhaven.com/a/american_walnut_veneer
+- `ash_veneer` (spruce_face): https://polyhaven.com/a/ash_veneer
+- `bamboo_veneer` (birch_face): https://polyhaven.com/a/bamboo_veneer
+- `bark_brown_01` (oak_bark): https://polyhaven.com/a/bark_brown_01
+- `bark_brown_02` (dark_bark): https://polyhaven.com/a/bark_brown_02
+- `bark_platanus` (jungle_bark): https://polyhaven.com/a/bark_platanus
+- `bark_willow` (birch_bark): https://polyhaven.com/a/bark_willow
+- `beige_wall_001` (calcite): https://polyhaven.com/a/beige_wall_001
+- `brown_mud_rocks_01` (mud): https://polyhaven.com/a/brown_mud_rocks_01
+- `brown_planks_03` (cherry_planks): https://polyhaven.com/a/brown_planks_03
+- `brown_planks_05` (mangrove_planks): https://polyhaven.com/a/brown_planks_05
+- `brown_planks_07` (jungle_planks): https://polyhaven.com/a/brown_planks_07
+- `coast_sand_rocks_02` (prismarine): https://polyhaven.com/a/coast_sand_rocks_02
+- `cobblestone_floor_001` (cobble): https://polyhaven.com/a/cobblestone_floor_001
+- `concrete_wall_001` (concrete): https://polyhaven.com/a/concrete_wall_001
+- `dark_planks` (dark_planks): https://polyhaven.com/a/dark_planks
+- `dark_rock` (deepslate): https://polyhaven.com/a/dark_rock
+- `dark_rock_02` (obsidian): https://polyhaven.com/a/dark_rock_02
+- `dirt` (dirt): https://polyhaven.com/a/dirt
+- `dirty_carpet` (wool): https://polyhaven.com/a/dirty_carpet
+- `eucalyptus_bark` (acacia_bark): https://polyhaven.com/a/eucalyptus_bark
+- `farm_soil` (soil): https://polyhaven.com/a/farm_soil
+- `granite_wall` (granite): https://polyhaven.com/a/granite_wall
+- `grass_ground` (grass): https://polyhaven.com/a/grass_ground
+- `gravel` (gravel): https://polyhaven.com/a/gravel
+- `gray_rocks` (andesite): https://polyhaven.com/a/gray_rocks
+- `green_metal_rust` (oxidized): https://polyhaven.com/a/green_metal_rust
+- `large_sandstone_blocks` (sandstone): https://polyhaven.com/a/large_sandstone_blocks
+- `leafy_grass` (foliage): https://polyhaven.com/a/leafy_grass
+- `marble_01` (marble): https://polyhaven.com/a/marble_01
+- `marble_tiles` (diorite): https://polyhaven.com/a/marble_tiles
+- `metal_plate` (iron): https://polyhaven.com/a/metal_plate
+- `mossy_cobblestone` (mossy_cobble): https://polyhaven.com/a/mossy_cobblestone
+- `mossy_rock` (moss): https://polyhaven.com/a/mossy_rock
+- `oak_wood_planks` (oak_planks): https://polyhaven.com/a/oak_wood_planks
+- `pine_bark` (spruce_bark): https://polyhaven.com/a/pine_bark
+- `red_brick` (bricks): https://polyhaven.com/a/red_brick
+- `red_laterite_soil_stones` (netherrack): https://polyhaven.com/a/red_laterite_soil_stones
+- `red_sand` (red_sand): https://polyhaven.com/a/red_sand
+- `rock_boulder_dry` (blackstone): https://polyhaven.com/a/rock_boulder_dry
+- `rock_face` (stone): https://polyhaven.com/a/rock_face
+- `rock_surface` (tuff): https://polyhaven.com/a/rock_surface
+- `rock_wall` (basalt): https://polyhaven.com/a/rock_wall
+- `rusty_metal_02` (copper): https://polyhaven.com/a/rusty_metal_02
+- `sand_01` (sand): https://polyhaven.com/a/sand_01
+- `sandstone_blocks_05` (end_stone): https://polyhaven.com/a/sandstone_blocks_05
+- `slate_floor` (slate): https://polyhaven.com/a/slate_floor
+- `snow_01` (snow): https://polyhaven.com/a/snow_01
+- `stone_brick_wall_001` (stone_bricks): https://polyhaven.com/a/stone_brick_wall_001
+- `weathered_brown_planks` (acacia_planks): https://polyhaven.com/a/weathered_brown_planks
+- `white_planks_clean` (birch_planks): https://polyhaven.com/a/white_planks_clean
+- `wood_planks` (spruce_planks): https://polyhaven.com/a/wood_planks

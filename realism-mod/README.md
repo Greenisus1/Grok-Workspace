@@ -29,4 +29,4 @@ Dirt, grass, coarse dirt, rooted dirt, podzol, mycelium, paths, farmland, mud, c
 
 ## Textures
 
-`tools/generate_realism.py` builds the textures from scratch. They are not copies of Minecraft's art. Animated textures such as water and lava are left alone, because replacing one frame of a strip breaks the animation.
+Block textures are real photographs, resized from CC0 scans on Poly Haven. `tools/port_photos.py` downloads them and ports each one onto the matching block. The source list is in `PHOTO_CREDITS.md`. Animated strips such as water and lava are left alone, because a still photo would break the animation. Grass and leaves are not biome-tinted, so the photos keep their real colors.

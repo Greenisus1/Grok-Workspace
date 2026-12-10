@@ -3,6 +3,7 @@ build/
 run/
 __pycache__/
 *.pyc
+tools/photos/
 out/
 *.iml
 .idea/

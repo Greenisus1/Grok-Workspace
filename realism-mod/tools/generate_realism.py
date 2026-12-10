@@ -988,8 +988,6 @@ def generate_mod_assets() -> None:
     tags: dict[str, list[str]] = {"pickaxe": [], "axe": [], "shovel": []}
     buoyant = []
     for name, ingredient, tool in MATERIALS:
-        texture_path = ASSETS / "assets" / "realism" / "textures" / "block" / f"{name}.png"
-        save_rgb(texture_path, material_texture(name))
         texture = f"realism:block/{name}"
         if name in FULL_BLOCKS:
             block_id = f"realism:{name}"
@@ -1305,10 +1303,7 @@ def preview() -> None:
 
 def main() -> None:
     generate_mod_assets()
-    generate_vanilla()
-    generate_items()
-    preview()
-    print("generated realism assets")
+    print("models written; photographs come from tools/port_photos.py")
 
 
 if __name__ == "__main__":
