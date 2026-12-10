@@ -6,7 +6,7 @@ A Fabric mod for Minecraft 26.3. It adds building shapes, loose-ground physics, 
 
 1. Install Minecraft **26.3** with **Java 25**.
 2. Install Fabric Loader **0.20.1** and Fabric API **0.169.0+26.3**.
-3. From this folder, run `./gradlew build` and put `build/libs/realism-1.0.0.jar` in your `mods` folder.
+3. The built jar is in the `mods` folder next to this one. Copy `mods/realism-1.0.0.jar` into Minecraft's `mods` folder.
 4. Copy `Resource-Pack` into `resourcepacks` and turn it on.
 
 New blocks are in the **Realism** creative tab.
