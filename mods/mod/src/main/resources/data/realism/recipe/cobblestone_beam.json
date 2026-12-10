@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "realism:cobblestone_pillar"
+  ],
+  "result": {
+    "id": "realism:cobblestone_beam",
+    "count": 1
+  }
+}

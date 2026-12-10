@@ -1,0 +1,21 @@
+{
+	"required": true,
+	"package": "dev.winniegaming.realism.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"LevelLoosePhysicsMixin",
+		"FallingBlockPhysicsMixin",
+		"ItemEntityPhysicsMixin",
+		"FluidBodyMixin",
+		"WaterFlowMixin",
+		"LavaFlowMixin",
+		"RoundLogMixin",
+		"TreeBranchMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

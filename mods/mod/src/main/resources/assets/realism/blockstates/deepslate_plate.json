@@ -1,0 +1,29 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "realism:block/deepslate_plate"
+    },
+    "facing=down": {
+      "model": "realism:block/deepslate_plate",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "realism:block/deepslate_plate",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "realism:block/deepslate_plate",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "realism:block/deepslate_plate",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "realism:block/deepslate_plate",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

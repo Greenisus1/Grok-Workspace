@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "realism:deepslate_pillar"
+  ],
+  "result": {
+    "id": "realism:deepslate_beam",
+    "count": 1
+  }
+}

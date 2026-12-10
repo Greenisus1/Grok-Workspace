@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "realism:slate_pillar"
+  ],
+  "result": {
+    "id": "realism:slate_beam",
+    "count": 1
+  }
+}

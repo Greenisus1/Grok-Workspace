@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "realism:dirt_pillar"
+  ],
+  "result": {
+    "id": "realism:dirt_beam",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "realism",
+	"version": "${version}",
+	"name": "Realism",
+	"description": "Photorealistic block textures, extra building shapes, and everyday physics.",
+	"authors": [
+		"WinnieGaming"
+	],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.winniegaming.realism.RealismMod"
+		],
+		"client": [
+			"dev.winniegaming.realism.client.RealismClient"
+		]
+	},
+	"mixins": [
+		"realism.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

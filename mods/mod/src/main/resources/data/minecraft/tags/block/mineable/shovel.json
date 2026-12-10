@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "realism:dirt_vertical_slab",
+    "realism:dirt_slope",
+    "realism:dirt_steep_slope",
+    "realism:dirt_wedge",
+    "realism:dirt_corner",
+    "realism:dirt_inner_corner",
+    "realism:dirt_pillar",
+    "realism:dirt_beam",
+    "realism:dirt_arch",
+    "realism:dirt_plate"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "realism:oak_slope"
+  ],
+  "result": {
+    "id": "realism:oak_wedge",
+    "count": 2
+  }
+}

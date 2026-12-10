@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "realism:oak_vertical_slab",
+    "realism:oak_slope",
+    "realism:oak_steep_slope",
+    "realism:oak_wedge",
+    "realism:oak_corner",
+    "realism:oak_inner_corner",
+    "realism:oak_pillar",
+    "realism:oak_beam",
+    "realism:oak_arch",
+    "realism:oak_plate",
+    "realism:spruce_vertical_slab",
+    "realism:spruce_slope",
+    "realism:spruce_steep_slope",
+    "realism:spruce_wedge",
+    "realism:spruce_corner",
+    "realism:spruce_inner_corner",
+    "realism:spruce_pillar",
+    "realism:spruce_beam",
+    "realism:spruce_arch",
+    "realism:spruce_plate"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "realism:slate_vertical_slab"
+  ],
+  "result": {
+    "id": "realism:slate_plate",
+    "count": 2
+  }
+}

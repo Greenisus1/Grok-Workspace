@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": "minecraft:spruce_planks"
+  },
+  "result": {
+    "id": "realism:spruce_vertical_slab",
+    "count": 6
+  }
+}

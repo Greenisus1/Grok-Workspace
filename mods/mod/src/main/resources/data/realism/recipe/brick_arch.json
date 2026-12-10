@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": "minecraft:bricks"
+  },
+  "result": {
+    "id": "realism:brick_arch",
+    "count": 3
+  }
+}

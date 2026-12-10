@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "realism:block/dirt_pillar"
+    },
+    "axis=z": {
+      "model": "realism:block/dirt_pillar",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "realism:block/dirt_pillar",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

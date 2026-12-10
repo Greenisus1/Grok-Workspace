@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": "realism:marble"
+  },
+  "result": {
+    "id": "realism:marble_pillar",
+    "count": 4
+  }
+}

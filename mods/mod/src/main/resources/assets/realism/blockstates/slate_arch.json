@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "realism:block/slate_arch"
+    },
+    "facing=south": {
+      "model": "realism:block/slate_arch",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "realism:block/slate_arch",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "realism:block/slate_arch",
+      "y": 90
+    }
+  }
+}

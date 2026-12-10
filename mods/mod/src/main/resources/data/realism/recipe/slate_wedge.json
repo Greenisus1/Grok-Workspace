@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "realism:slate_slope"
+  ],
+  "result": {
+    "id": "realism:slate_wedge",
+    "count": 2
+  }
+}

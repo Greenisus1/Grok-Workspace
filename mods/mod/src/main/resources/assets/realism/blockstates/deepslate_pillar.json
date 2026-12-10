@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "realism:block/deepslate_pillar"
+    },
+    "axis=z": {
+      "model": "realism:block/deepslate_pillar",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "realism:block/deepslate_pillar",
+      "x": 90,
+      "y": 90
+    }
+  }
+}
