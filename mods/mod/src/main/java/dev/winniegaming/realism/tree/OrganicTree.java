@@ -52,37 +52,35 @@ public final class OrganicTree {
 		if (height >= 11) {
 			thicken(level, trunkSetter, log, base, height);
 		}
-		int branches = 2 + random.nextInt(2 + Math.min(height, 6));
+		int branches = 3 + random.nextInt(2 + Math.min(height, 5));
 		for (int branch = 0; branch < branches; branch++) {
 			Direction direction = Direction.from2DDataValue(random.nextInt(4));
 			int start = 2 + random.nextInt(Math.max(1, height - 1));
 			BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(base.getX(), base.getY() + start, base.getZ());
-			int length = 2 + random.nextInt(2 + height / 3);
+			int length = 3 + random.nextInt(2 + height / 3);
 			BlockPos tip = pos;
+			BlockPos forkAt = null;
 			for (int step = 0; step < length; step++) {
-				int beforeY = pos.getY();
-				pos.move(direction);
-				if (random.nextFloat() < 0.55F) {
-					pos.move(Direction.UP);
-				} else if (random.nextFloat() < 0.15F) {
-					pos.move(Direction.DOWN);
-				}
-				if (random.nextFloat() < 0.25F) {
-					pos.move(Direction.from2DDataValue(random.nextInt(4)));
-				}
+				// One neighbor per step, so the limb stays one connected piece.
+				// It leaves the trunk sideways, then turns upward.
+				boolean climb = random.nextFloat() < (step + 1) / (float) length;
+				pos.move(climb ? Direction.UP : direction);
 				if (!TreeFeature.validTreePos(level, pos)) {
 					break;
 				}
-				trunkSetter.accept(pos, oriented(log, direction, pos.getY() != beforeY));
+				trunkSetter.accept(pos, oriented(log, direction, climb));
 				tip = pos.immutable();
-				if (step == length / 2 && random.nextFloat() < 0.45F) {
-					BlockPos twig = twig(level, trunkSetter, random, log, tip, direction);
-					if (twig != null) {
-						grown.add(new FoliagePlacer.FoliageAttachment(twig.above(), 0, false));
-					}
+				if (step == length / 2) {
+					forkAt = tip;
 				}
 			}
-			grown.add(new FoliagePlacer.FoliageAttachment(tip.above(), 0, random.nextFloat() < 0.25F));
+			if (forkAt != null && random.nextFloat() < 0.55F) {
+				BlockPos twig = twig(level, trunkSetter, random, log, forkAt, direction);
+				if (twig != null) {
+					grown.add(new FoliagePlacer.FoliageAttachment(twig.above(), 0, false));
+				}
+			}
+			grown.add(new FoliagePlacer.FoliageAttachment(tip.above(), 0, false));
 		}
 		if (random.nextBoolean()) {
 			BlockPos offset = crown.offset(random.nextInt(5) - 2, random.nextInt(3) - 1, random.nextInt(5) - 2);
@@ -113,15 +111,18 @@ public final class OrganicTree {
 		Direction away
 	) {
 		Direction side = random.nextBoolean() ? away.getClockWise() : away.getCounterClockWise();
-		BlockPos pos = from.relative(side);
-		if (random.nextBoolean()) {
-			pos = pos.above();
+		BlockPos.MutableBlockPos pos = from.mutable();
+		BlockPos tip = null;
+		int reach = 2 + random.nextInt(2);
+		for (int step = 0; step < reach; step++) {
+			pos.move(step == reach - 1 ? Direction.UP : side);
+			if (!TreeFeature.validTreePos(level, pos)) {
+				break;
+			}
+			trunkSetter.accept(pos, oriented(log, side, step == reach - 1));
+			tip = pos.immutable();
 		}
-		if (!TreeFeature.validTreePos(level, pos)) {
-			return null;
-		}
-		trunkSetter.accept(pos, oriented(log, side, false));
-		return pos;
+		return tip;
 	}
 
 	private static BlockState oriented(BlockState log, Direction direction, boolean vertical) {
