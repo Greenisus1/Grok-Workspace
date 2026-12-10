@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": "minecraft:sandstone"
+  },
+  "result": {
+    "id": "realism:sandstone_pillar",
+    "count": 4
+  }
+}

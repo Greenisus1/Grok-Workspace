@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "realism:sandstone_vertical_slab"
+  ],
+  "result": {
+    "id": "realism:sandstone_plate",
+    "count": 2
+  }
+}

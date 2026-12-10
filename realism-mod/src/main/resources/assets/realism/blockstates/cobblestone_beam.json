@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "realism:block/cobblestone_beam"
+    },
+    "axis=z": {
+      "model": "realism:block/cobblestone_beam",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "realism:block/cobblestone_beam",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "realism:marble_pillar"
+  ],
+  "result": {
+    "id": "realism:marble_beam",
+    "count": 1
+  }
+}

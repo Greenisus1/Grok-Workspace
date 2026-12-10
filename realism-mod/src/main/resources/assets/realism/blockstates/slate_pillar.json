@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "realism:block/slate_pillar"
+    },
+    "axis=z": {
+      "model": "realism:block/slate_pillar",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "realism:block/slate_pillar",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

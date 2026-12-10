@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": "minecraft:cobbled_deepslate"
+  },
+  "result": {
+    "id": "realism:deepslate_slope",
+    "count": 4
+  }
+}

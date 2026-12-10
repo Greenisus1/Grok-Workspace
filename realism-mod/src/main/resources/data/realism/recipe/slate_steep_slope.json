@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    " # ",
+    " # "
+  ],
+  "key": {
+    "#": "realism:slate"
+  },
+  "result": {
+    "id": "realism:slate_steep_slope",
+    "count": 4
+  }
+}

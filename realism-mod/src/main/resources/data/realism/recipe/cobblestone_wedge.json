@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "realism:cobblestone_slope"
+  ],
+  "result": {
+    "id": "realism:cobblestone_wedge",
+    "count": 2
+  }
+}

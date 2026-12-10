@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "realism:oak_vertical_slab"
+  ],
+  "result": {
+    "id": "realism:oak_plate",
+    "count": 2
+  }
+}

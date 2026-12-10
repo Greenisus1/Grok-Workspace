@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "realism:block/dirt_wedge"
+    },
+    "facing=south": {
+      "model": "realism:block/dirt_wedge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "realism:block/dirt_wedge",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "realism:block/dirt_wedge",
+      "y": 90
+    }
+  }
+}

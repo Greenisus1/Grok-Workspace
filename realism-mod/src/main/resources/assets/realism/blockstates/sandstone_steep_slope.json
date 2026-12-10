@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "realism:block/sandstone_steep_slope"
+    },
+    "facing=south": {
+      "model": "realism:block/sandstone_steep_slope",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "realism:block/sandstone_steep_slope",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "realism:block/sandstone_steep_slope",
+      "y": 90
+    }
+  }
+}

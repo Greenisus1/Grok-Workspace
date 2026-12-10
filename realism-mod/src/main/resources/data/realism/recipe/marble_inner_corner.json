@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    " #",
+    " #"
+  ],
+  "key": {
+    "#": "realism:marble"
+  },
+  "result": {
+    "id": "realism:marble_inner_corner",
+    "count": 4
+  }
+}
